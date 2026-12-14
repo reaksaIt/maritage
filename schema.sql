@@ -10,6 +10,9 @@ create index if not exists gifts_user_idx on public.gifts(user_id);
 
 alter table public.gifts enable row level security;
 
+-- ផ្តល់សិទ្ធិឲ្យអ្នកប្រើដែលបានចូលគណនី (RLS ខាងក្រោមកំណត់ឲ្យឃើញតែទិន្នន័យខ្លួនឯង)
+grant select, insert, update, delete on public.gifts to authenticated;
+
 -- អ្នកប្រើម្នាក់ៗ ឃើញ និងកែបានតែទិន្នន័យរបស់ខ្លួនប៉ុណ្ណោះ
 create policy "own select" on public.gifts for select to authenticated using (user_id = auth.uid());
 create policy "own insert" on public.gifts for insert to authenticated with check (user_id = auth.uid());
