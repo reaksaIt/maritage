@@ -11,6 +11,7 @@ create index if not exists gifts_user_idx on public.gifts(user_id);
 alter table public.gifts enable row level security;
 
 -- ផ្តល់សិទ្ធិឲ្យអ្នកប្រើដែលបានចូលគណនី (RLS ខាងក្រោមកំណត់ឲ្យឃើញតែទិន្នន័យខ្លួនឯង)
+grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.gifts to authenticated;
 
 -- អ្នកប្រើម្នាក់ៗ ឃើញ និងកែបានតែទិន្នន័យរបស់ខ្លួនប៉ុណ្ណោះ
@@ -23,3 +24,6 @@ create or replace function public.touch_updated_at() returns trigger language pl
 begin new.updated_at = now(); return new; end $$;
 drop trigger if exists gifts_touch on public.gifts;
 create trigger gifts_touch before update on public.gifts for each row execute function public.touch_updated_at();
+
+-- ឲ្យ API ផ្ទុកការកំណត់ថ្មីភ្លាមៗ
+notify pgrst, 'reload schema';
