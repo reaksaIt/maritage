@@ -183,7 +183,7 @@ dialog::backdrop{background:#0008}
 </div>
 <div class="xl"><table><thead><tr><th rowspan="2">#</th><th rowspan="2">ឈ្មោះ</th><th colspan="2" class="g1 gc2">គេចងយើង</th><th colspan="2" class="g2 gc2">យើងចងគេ</th><th rowspan="2">អាសយដ្ឋាន</th><th rowspan="2">ថ្ងៃ</th><th rowspan="2">ស្ថានភាព</th><th rowspan="2"></th></tr><tr class="h2"><th class="g1">រៀល</th><th class="g1">ដុល្លារ</th><th class="g2">រៀល</th><th class="g2">ដុល្លារ</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
 <p id="sub" class="loc"></p>
-<div class="row"><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><span id="st2" class="loc"></span></div>
+<div class="row"><button type="button" id="imp">នាំចូល CSV</button><input type="file" id="impf" accept=".csv,.txt,text/csv" hidden><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><span id="st2" class="loc"></span></div>
 </section>
 <section><div class="bar" style="justify-content:space-between;align-items:center"><h2 style="margin:0">របាយការណ៍</h2><select id="rp" style="flex:0 1 180px"><option value="m">តាមខែ</option><option value="y">តាមឆ្នាំ</option></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th>រយៈពេល</th><th>ភ្ញៀវ</th><th>ទទួលបាន ៛</th><th>ទទួលបាន $</th><th>ចងដៃថ្មី</th><th>គេសងដៃ</th><th>នៅជំពាក់</th></tr></thead><tbody id="rb"></tbody></table></div></section>
@@ -191,6 +191,9 @@ dialog::backdrop{background:#0008}
 </div>
 </main>
 </div>
+<dialog id="idlg" class="pd"><h2>នាំចូល CSV</h2><div id="isum"></div><div class="xl" style="max-height:40vh;margin:10px 0"><table><thead><tr><th>ឈ្មោះ</th><th>រៀល</th><th>ដុល្លារ</th><th>ភូមិ</th><th>ស្ថានភាព</th><th>កំណត់សម្គាល់</th></tr></thead><tbody id="ipv"></tbody></table></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="idup" checked style="width:auto;min-height:0"> រំលងជួរដែលមានរួចហើយ (ឈ្មោះ ទឹកប្រាក់ និងភូមិដូចគ្នា)</label>
+<div class="row"><button class="p" id="igo">នាំចូល</button><button type="button" id="icl">បោះបង់</button><span id="ist" class="loc"></span></div></dialog>
 <dialog id="dlg"><p id="dq"></p><div class="row"><button class="p" id="dy">លុប</button><button id="dn">បោះបង់</button></div></dialog>
 <script>
 {
@@ -295,6 +298,43 @@ $('typ').onchange=vis;$('paid').onchange=()=>{if($('paid').value==='1'&&!$('rd')
 $('rate').addEventListener('input',()=>{try{localStorage.setItem('cd_rate',$('rate').value)}catch(e){}render()});
 function table(sep){const h=['ឈ្មោះ','រៀល','ដុល្លារ','ភូមិ','ឃុំ','ស្រុក','ខេត្ត','ថ្ងៃ','ស្ថានភាព','យើងសង ៛','យើងសង $','ថ្ងៃយើងសង','កំណត់សម្គាល់'];const q=v=>sep===','?'"'+String(v??'').replace(/"/g,'""')+'"':String(v??'').replace(/\t|\n/g,' ');return [h,...filtered().map(r=>[r.name,r.riel||'',r.usd||'',r.village,r.commune,r.district,r.province,dOf(r),SL[st(r)],r.retRiel||'',r.retUsd||'',r.retDate||'',r.note])].map(l=>l.map(q).join(sep)).join('\n')}
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(table('\t'));$('st2').textContent='បានចម្លង ✓ (បិទភ្ជាប់ក្នុង Excel)'}catch(e){$('st2').textContent='ចម្លងមិនបាន'}};
+{
+const KD='០១២៣៤៥៦៧៨៩';const ad=v=>String(v??'').replace(/[០-៩]/g,d=>KD.indexOf(d)).trim();
+const num=v=>{const x=parseFloat(ad(v).replace(/[,\s៛$រៀលដុល្លារ]/g,''));return isFinite(x)&&x>0?x:0};
+const dt=v=>{v=ad(v);let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}return ''};
+function parseCSV(t){t=t.replace(/^﻿/,'');const first=t.split(/\r?\n/,1)[0];const sep=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?'\t':(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+ const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=ch}
+ if(f!==''||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()!==''))}
+const ALIAS={name:['ឈ្មោះ','name'],riel:['រៀល','គេចង ៛','គេចងយើង ៛','riel'],usd:['ដុល្លារ','គេចង $','គេចងយើង $','usd','dollar'],village:['ភូមិ','village'],commune:['ឃុំ','ឃុំ/សង្កាត់','commune'],district:['ស្រុក','ស្រុក/ខណ្ឌ','district'],province:['ខេត្ត','ខេត្ត/រាជធានី','province'],date:['ថ្ងៃ','កាលបរិច្ឆេទ','date'],status:['ស្ថានភាព','status'],retRiel:['យើងសង ៛','យើងចង ៛','យើងចងគេ ៛'],retUsd:['យើងសង $','យើងចង $','យើងចងគេ $'],retDate:['ថ្ងៃយើងសង','ថ្ងៃយើងចង'],note:['កំណត់សម្គាល់','note']};
+const hk=h=>{h=h.trim().toLowerCase();for(const k in ALIAS)if(ALIAS[k].some(a=>a.toLowerCase()===h))return k;return null};
+let pend=[],dupN=0;
+const key=d=>[nz(d.name),+d.riel||0,+d.usd||0,nz(d.village)].join('|');
+$('imp').onclick=()=>{$('impf').value='';$('impf').click()};
+$('impf').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+ const t=await file.text();const a=parseCSV(t);if(a.length<2){$('st2').textContent='ឯកសារទទេ ឬមិនត្រឹមត្រូវ';return}
+ const H=a[0].map(hk),extra=a[0].map((h,i)=>H[i]?null:h.trim());
+ if(!H.includes('name')){$('st2').textContent='រកមិនឃើញជួរឈរ "ឈ្មោះ" ក្នុងឯកសារ';return}
+ const base=Date.now();pend=[];
+ a.slice(1).forEach((row,i)=>{const o={};row.forEach((v,j)=>{if(H[j])o[H[j]]=v.trim()});if(!o.name)return;
+  const notes=[o.note||''];row.forEach((v,j)=>{if(extra[j]&&v.trim())notes.push(extra[j]+': '+v.trim())});
+  const sv=o.status||'',type=/គេសង/.test(sv)?'repay':'new',paid=type==='new'&&/សងហើយ|បានសង|សងវិញ/.test(sv)&&!/មិនទាន់/.test(sv);
+  const d={name:o.name,riel:num(o.riel),usd:num(o.usd),village:o.village||'',commune:o.commune||'',district:o.district||'',province:o.province||'',note:notes.filter(Boolean).join('; '),date:dt(o.date),type,paid,ts:base+i};
+  const rr=num(o.retRiel),ru=num(o.retUsd);if(rr||ru||paid){d.retRiel=rr;d.retUsd=ru;d.retDate=dt(o.retDate)}
+  pend.push(d)});
+ const have=new Set(rows.map(key));dupN=pend.filter(d=>have.has(key(d))).length;
+ const R=pend.reduce((s,d)=>s+d.riel,0),U=pend.reduce((s,d)=>s+d.usd,0),rp=pend.filter(d=>d.type==='repay').length;
+ $('isum').innerHTML=`<p>ឯកសារ <b>${esc(file.name)}</b> មាន <b>${kh(pend.length)}</b> ជួរ · ${fR(R)} · ${fU(U)}<br>ចងដៃថ្មី ${kh(pend.length-rp)} · គេសងដៃ ${kh(rp)}${dupN?` · <b>${kh(dupN)}</b> ជួរមានរួចហើយ`:''}</p>`;
+ $('ipv').innerHTML=pend.slice(0,8).map(d=>`<tr><td>${esc(d.name)}</td><td class="n">${d.riel?fR(d.riel):''}</td><td class="n">${d.usd?fU(d.usd):''}</td><td>${esc(d.village)}</td><td>${SL[st(d)]}</td><td class="nt">${esc(d.note)}</td></tr>`).join('')+(pend.length>8?`<tr><td colspan="6" class="loc">… និង ${kh(pend.length-8)} ជួរទៀត</td></tr>`:'');
+ $('idup').parentElement.hidden=!dupN;$('ist').textContent='';$('igo').disabled=false;$('igo').textContent='នាំចូល '+kh(pend.length)+' ជួរ';$('idlg').showModal()};
+$('idup').onchange=()=>{$('igo').textContent='នាំចូល '+kh(pend.length-($('idup').checked?dupN:0))+' ជួរ'};
+$('icl').onclick=()=>$('idlg').close();
+$('igo').onclick=async()=>{const have=new Set(rows.map(key));const list=$('idup').checked?pend.filter(d=>!have.has(key(d))):pend;
+ $('igo').disabled=true;let done=0;
+ try{for(let i=0;i<list.length;i+=200){const chunk=list.slice(i,i+200).map((d,j)=>({id:'g'+Date.now().toString(36)+(i+j).toString(36)+Math.random().toString(36).slice(2,6),data:d}));
+   const{error}=await sb.from('gifts').insert(chunk);if(error)throw error;done+=chunk.length;$('ist').textContent=`បាននាំចូល ${kh(done)} / ${kh(list.length)}`}
+  await load();$('idlg').close();$('st2').textContent=`បាននាំចូល ${kh(done)} ជួរ ✓`}
+ catch(err){$('ist').textContent='នាំចូលមិនបាន៖ '+(err.message||err)+(done?` (បាននាំចូលរួច ${kh(done)} ជួរ)`:'');$('igo').disabled=false;load()}};
+}
 $('csv').onclick=async()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+table(',')],{type:'text/csv'}));a.download='chamnang-dai.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('st2').textContent='បានទាញយក ✓'}catch(e){$('st2').textContent='ទាញយកមិនបាន សូមប្រើប៊ូតុង “ចម្លង”'}};
 $('dt').value=today();vis();
 render();
