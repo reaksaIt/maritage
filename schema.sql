@@ -27,3 +27,17 @@ create trigger gifts_touch before update on public.gifts for each row execute fu
 
 -- ឲ្យ API ផ្ទុកការកំណត់ថ្មីភ្លាមៗ
 notify pgrst, 'reload schema';
+
+-- ===== ប្រវត្តិរូប (ឈ្មោះកូនកំលោះ/កូនក្រមុំ ថ្ងៃរៀបការ រូបប្រវត្តិរូប និងរូប Cover) =====
+create table if not exists public.profiles (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+grant select, insert, update, delete on public.profiles to authenticated;
+create policy "own profile select" on public.profiles for select to authenticated using (user_id = auth.uid());
+create policy "own profile insert" on public.profiles for insert to authenticated with check (user_id = auth.uid());
+create policy "own profile update" on public.profiles for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "own profile delete" on public.profiles for delete to authenticated using (user_id = auth.uid());
+notify pgrst, 'reload schema';
