@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ប្រព័ន្ធគ្រប់គ្រងចំណងដៃ</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8b1e2d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ចំណងដៃ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/apple-180.png">
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +136,7 @@ dialog::backdrop{background:#0008}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header id="hd"><div class="w hw"><img id="av" alt="" hidden><div><h1 id="ht">បញ្ជីចំណងដៃអាពាហ៍ពិពាហ៍</h1><p id="hs">កត់ត្រាឈ្មោះភ្ញៀវ ចំនួនទឹកប្រាក់ និងអាសយដ្ឋាន</p><p id="ubar" hidden style="margin-top:10px"><span id="uem"></span> <button type="button" id="pf" class="hb">កែប្រវត្តិរូប</button> <button type="button" id="out" class="hb">ចាកចេញ</button></p></div></div></header>
+<header id="hd"><div class="w hw"><img id="av" alt="" hidden><div><h1 id="ht">បញ្ជីចំណងដៃអាពាហ៍ពិពាហ៍</h1><p id="hs">កត់ត្រាឈ្មោះភ្ញៀវ ចំនួនទឹកប្រាក់ និងអាសយដ្ឋាន</p><p id="ubar" hidden style="margin-top:10px"><span id="uem"></span> <button type="button" id="inst" class="hb" hidden>ដំឡើងកម្មវិធី</button> <button type="button" id="pf" class="hb">កែប្រវត្តិរូប</button> <button type="button" id="out" class="hb">ចាកចេញ</button></p></div></div></header>
 <dialog id="pdlg" class="pd"><form id="pform" method="dialog">
 <h2>ប្រវត្តិរូប</h2>
 <div class="pcv" id="pcv"><img id="pav" alt=""></div>
@@ -218,6 +226,7 @@ dialog::backdrop{background:#0008}
 <div class="row"><button class="p" id="igo">នាំចូល</button><button type="button" id="icl">បោះបង់</button><span id="ist" class="loc"></span></div></dialog>
 <dialog id="ndlg"><p id="nq"></p><div class="row"><button class="p" id="ny">លុបកំណត់សម្គាល់</button><button id="nn">បោះបង់</button><span id="nst" class="loc"></span></div></dialog>
 <dialog id="vdlg" class="pd"><div class="dv" id="vbody"></div><div class="row"><button class="p" id="ve">កែ</button><button id="vr" hidden>កត់ត្រាការសងវិញ</button><button id="vd">លុប</button><button id="vc">បិទ</button></div></dialog>
+<dialog id="ios" class="pd"><h2>ដំឡើងលើ iPhone / iPad</h2><ol style="padding-inline-start:20px;margin:0 0 8px"><li>បើកគេហទំព័រនេះក្នុង <b>Safari</b></li><li>ចុចប៊ូតុង <b>Share</b> (ប្រអប់មានព្រួញឡើងលើ) នៅខាងក្រោមអេក្រង់</li><li>ជ្រើស <b>Add to Home Screen</b> រួចចុច <b>Add</b></li></ol><div class="row"><button class="p" id="iosx">យល់ហើយ</button></div></dialog>
 <dialog id="dlg"><p id="dq"></p><div class="row"><button class="p" id="dy">លុប</button><button id="dn">បោះបង់</button></div></dialog>
 <script>
 {
@@ -336,6 +345,13 @@ $('ve').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(r)ope
 $('vr').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;openEdit(r);$('paid').value='1';$('rr').value=r.riel||'';$('ru').value=r.usd||'';$('rt').value=r.thb||'';$('rd').value=today();vis();$('fh').textContent='កត់ត្រាការសងដៃ៖ '+r.name;$('rr').focus()};
 $('vd').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;delId=r.id;$('dq').textContent='លុប “'+r.name+'” ចេញពីបញ្ជី?';$('dlg').showModal()};
 document.querySelectorAll('dialog').forEach(dg=>{let down=false;dg.addEventListener('mousedown',e=>{down=e.target===dg});dg.addEventListener('click',e=>{if(e.target!==dg||!down)return;const b=dg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dg.close()})});
+{let dp=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios&&!standalone)$('inst').hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+ addEventListener('appinstalled',()=>{$('inst').hidden=true;dp=null});
+ $('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true}else $('ios').showModal()};
+ $('iosx').onclick=()=>$('ios').close();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});}
 $('dn').onclick=()=>$('dlg').close();
 $('dy').onclick=async()=>{$('dlg').close();if(db&&delId){try{await db.doc('gifts/'+delId).delete()}catch(e){$('st2').textContent='លុបមិនបាន'}}delId=null};
 $('so').addEventListener('input',()=>{sortK=$('so').value;sortD=sortK==='name'?1:-1;render()});
