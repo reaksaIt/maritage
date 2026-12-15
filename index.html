@@ -62,7 +62,7 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .nt{margin:0;font-size:14px;color:var(--mut)}
 .gb{display:flex;flex-wrap:wrap;gap:8px}.gb button{min-height:38px;padding:4px 14px;font-size:14px}.gb button.p{flex:1 1 auto}
  .xl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
-.xl table{border-collapse:separate;border-spacing:0;font-size:13px;width:max-content;min-width:100%}
+.xl table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}
 .xl th,.xl td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:5px 8px;white-space:nowrap;line-height:1.4;vertical-align:middle}
 .xl th{position:sticky;top:0;z-index:2;background:light-dark(#f6ead6,#3a1c24);color:var(--ink);font-weight:700;font-size:13px;cursor:default}
 .xl th.g1{background:light-dark(#f3dfb3,#4a3414)}.xl th.g2{background:light-dark(#d9e6f5,#1d2d4a)}
@@ -70,7 +70,8 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .xl tbody tr:nth-child(even) td:not(.g1):not(.g2){background:light-dark(#fffcf6,#221016)}
 .xl tbody tr:hover td{background:light-dark(#fff1c9,#3d2a12)}
 .xl tfoot td{position:sticky;bottom:0;background:light-dark(#f6ead6,#3a1c24);font-weight:700;border-top:2px solid var(--gold)}
-.xl .ix{color:var(--mut);text-align:center}.xl .nm{font-weight:700}.xl .nt{color:var(--mut);max-width:16em;overflow:hidden;text-overflow:ellipsis}
+.xl .ix{color:var(--mut);text-align:center}.xl .nm{font-weight:700}.xl .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px;white-space:normal}
+.xl td.ad,.xl td.nm{white-space:normal;min-width:9em}.xl td.ad{color:var(--mut);font-size:12px;min-width:12em}
 .xl .tag{font-size:12px;min-height:24px;padding:1px 8px}
 .xl td.a{display:flex;gap:4px;border-inline-end:0}.xl td.a button{min-height:28px;padding:1px 8px;font-size:12px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
@@ -140,7 +141,7 @@ dialog::backdrop{background:#0008}
 <select id="so"><option value="ts">ថ្មីបំផុតមុន</option><option value="date">តាមថ្ងៃ</option><option value="name">តាមឈ្មោះ</option><option value="amt">ទឹកប្រាក់ច្រើនមុន</option></select>
 <select id="fs"><option value="">គ្រប់ប្រភេទ</option><option value="owe">ជំពាក់ (មិនទាន់សងវិញ)</option><option value="done">យើងបានសងវិញហើយ</option><option value="repay">គេសងដៃយើង</option></select>
 </div>
-<div class="xl"><table><thead><tr><th>#</th><th>ឈ្មោះ</th><th class="g1">គេចងយើង ៛</th><th class="g1">គេចងយើង $</th><th class="g2">យើងចងគេ ៛</th><th class="g2">យើងចងគេ $</th><th>ភូមិ</th><th>ឃុំ</th><th>ស្រុក</th><th>ខេត្ត</th><th>ថ្ងៃ</th><th>ស្ថានភាព</th><th>កំណត់សម្គាល់</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+<div class="xl"><table><thead><tr><th>#</th><th>ឈ្មោះ</th><th class="g1">គេចងយើង ៛</th><th class="g1">គេចងយើង $</th><th class="g2">យើងចងគេ ៛</th><th class="g2">យើងចងគេ $</th><th>អាសយដ្ឋាន</th><th>ថ្ងៃ</th><th>ស្ថានភាព</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
 <p id="sub" class="loc"></p>
 <div class="row"><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><span id="st2" class="loc"></span></div>
 </section>
@@ -164,7 +165,7 @@ const dOf=r=>{if(r.date)return r.date;const d=new Date(r.ts||Date.now());return 
 const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
 const fD=s=>{const[y,m,d]=s.split('-');return kh(+d)+' '+MON[m-1]+' '+kh(y)};
 const st=r=>r.type==='repay'?'repay':r.paid?'done':'owe';
-const SL={owe:'ជំពាក់ ត្រូវសងវិញ',done:'បានសងវិញហើយ',repay:'គេសងដៃយើង'},SC={owe:'n',done:'y',repay:'r'};
+const SL={owe:'មិនទាន់សង',done:'សងហើយ',repay:'គេសងដៃ'},SC={owe:'n',done:'y',repay:'r'};
 let db=null,rows=[],edit=null,sortK='ts',sortD=-1,delId=null;
 try{const r=localStorage.getItem('cd_rate');if(r)$('rate').value=r}catch(e){}
 
@@ -186,8 +187,8 @@ function render(){
  lists();
  const a=filtered();
  const c=(v,f,cl='')=>`<td class="n ${cl}">${v?f(v):''}</td>`,T=k=>a.reduce((x,r)=>x+(+r[k]||0),0);
- $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td>${esc(r.village||'')}</td><td>${esc(r.commune||'')}</td><td>${esc(r.district||'')}</td><td>${esc(r.province||'')}</td><td class="dt">${fD(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="nt">${esc(r.note||'')}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="14" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
- $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1')}${c(T('usd'),fU,'g1')}${c(T('retRiel'),fR,'g2')}${c(T('retUsd'),fU,'g2')}<td colspan="8"></td></tr>`:'';
+ $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}${r.note?`<small>${esc(r.note)}</small>`:''}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td class="ad">${esc(locStr(r))}</td><td class="dt">${fD(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="10" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
+ $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1')}${c(T('usd'),fU,'g1')}${c(T('retRiel'),fR,'g2')}${c(T('retUsd'),fU,'g2')}<td colspan="4"></td></tr>`:'';
  const fr=a.reduce((s,r)=>s+(+r.riel||0),0),fu=a.reduce((s,r)=>s+(+r.usd||0),0);
  $('sub').textContent=a.length!==rows.length?`បង្ហាញ ${kh(a.length)} នាក់ · ${fR(fr)} · ${fU(fu)}`:'';
  const yr=$('rp').value==='y',G={};rows.forEach(r=>{const d=dOf(r),k=yr?d.slice(0,4):d.slice(0,7);const o=G[k]=G[k]||{n:0,r:0,u:0,nw:0,rp:0,ow:0};o.n++;o.r+=+r.riel||0;o.u+=+r.usd||0;const t=st(r);if(t==='repay')o.rp++;else o.nw++;if(t==='owe')o.ow++});
