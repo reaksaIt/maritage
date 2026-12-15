@@ -137,7 +137,7 @@ dialog::backdrop{background:#0008}
 <form id="af" style="box-shadow:0 6px 20px #8b1e2d22">
 <h2 id="ah">ចូលគណនី</h2>
 <label for="aem">អ៊ីមែល</label><input id="aem" type="email" required autocomplete="email">
-<label for="apw">ពាក្យសម្ងាត់ (យ៉ាងតិច ៦ តួ)</label><input id="apw" type="password" required minlength="6" autocomplete="current-password">
+<label for="apw">ពាក្យសម្ងាត់ (យ៉ាងតិច 6 តួ)</label><input id="apw" type="password" required minlength="6" autocomplete="current-password">
 <div class="row"><button class="p" id="ago">ចូល</button><button type="button" id="asw">មិនទាន់មានគណនី? ចុះឈ្មោះ</button></div>
 <div class="row"><button type="button" id="afg" style="border:0;padding:0;min-height:30px;color:var(--mut)">ភ្លេចពាក្យសម្ងាត់?</button></div>
 <p id="amsg" class="loc"></p>
@@ -218,7 +218,7 @@ dialog::backdrop{background:#0008}
 const PROV=["រាជធានីភ្នំពេញ","បន្ទាយមានជ័យ","បាត់ដំបង","កំពង់ចាម","កំពង់ឆ្នាំង","កំពង់ស្ពឺ","កំពង់ធំ","កំពត","កណ្ដាល","កែប","កោះកុង","ក្រចេះ","មណ្ឌលគិរី","ឧត្តរមានជ័យ","ប៉ៃលិន","ព្រះសីហនុ","ព្រះវិហារ","ពោធិ៍សាត់","ព្រៃវែង","រតនគិរី","សៀមរាប","ស្ទឹងត្រែង","ស្វាយរៀង","តាកែវ","ត្បូងឃ្មុំ"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kh=s=>String(s).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);
+const kh=s=>String(s);
 const fR=n=>kh(Math.round(n).toLocaleString('en-US'))+' ៛';
 const fB=n=>kh((+n).toLocaleString('en-US',{maximumFractionDigits:2}))+' ฿';
 const fU=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
