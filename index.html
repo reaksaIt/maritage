@@ -325,7 +325,7 @@ $('impf').onchange=async e=>{const file=e.target.files[0];if(!file)return;
  const R=pend.reduce((s,d)=>s+d.riel,0),U=pend.reduce((s,d)=>s+d.usd,0),rp=pend.filter(d=>d.type==='repay').length;
  $('isum').innerHTML=`<p>ឯកសារ <b>${esc(file.name)}</b> មាន <b>${kh(pend.length)}</b> ជួរ · ${fR(R)} · ${fU(U)}<br>ចងដៃថ្មី ${kh(pend.length-rp)} · គេសងដៃ ${kh(rp)}${dupN?` · <b>${kh(dupN)}</b> ជួរមានរួចហើយ`:''}</p>`;
  $('ipv').innerHTML=pend.slice(0,8).map(d=>`<tr><td>${esc(d.name)}</td><td class="n">${d.riel?fR(d.riel):''}</td><td class="n">${d.usd?fU(d.usd):''}</td><td>${esc(d.village)}</td><td>${SL[st(d)]}</td><td class="nt">${esc(d.note)}</td></tr>`).join('')+(pend.length>8?`<tr><td colspan="6" class="loc">… និង ${kh(pend.length-8)} ជួរទៀត</td></tr>`:'');
- $('idup').parentElement.hidden=!dupN;$('ist').textContent='';$('igo').disabled=false;$('igo').textContent='នាំចូល '+kh(pend.length)+' ជួរ';$('idlg').showModal()};
+ $('idup').parentElement.hidden=!dupN;$('ist').textContent='';$('igo').disabled=false;$('idup').checked=true;$('idup').onchange();$('idlg').showModal()};
 $('idup').onchange=()=>{$('igo').textContent='នាំចូល '+kh(pend.length-($('idup').checked?dupN:0))+' ជួរ'};
 $('icl').onclick=()=>$('idlg').close();
 $('igo').onclick=async()=>{const have=new Set(rows.map(key));const list=$('idup').checked?pend.filter(d=>!have.has(key(d))):pend;
