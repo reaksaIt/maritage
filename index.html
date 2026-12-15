@@ -80,16 +80,16 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .xl{max-height:none;overflow:visible;border:0}
 .xl table,.xl tbody,.xl tfoot{display:block;width:100%}
 .xl thead{display:none}
-.xl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"nm nm st" "ad ad dt" "m1 m2 m2" "ac ac ac";gap:3px 8px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.xl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nm st" "ad ad" "m1 m2" "dt ac";gap:3px 8px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .xl tbody tr:nth-child(even) td:not(.g1):not(.g2),.xl tbody tr:hover td{background:none}
 .xl td{border:0!important;padding:0;background:none!important;white-space:normal}
 .xl td.ix,.xl td.n,.xl td:empty{display:none}
 .xl td.nm{grid-area:nm;font-size:15px;min-width:0}.xl td.ad{grid-area:ad;min-width:0}
-.xl td:nth-child(9){grid-area:st;justify-self:end}.xl td.dt{grid-area:dt;justify-self:end;color:var(--mut);font-size:12px}
+.xl td:nth-child(9){grid-area:st;justify-self:end}.xl td.dt{grid-area:dt;align-self:center;color:var(--mut);font-size:12px}
 .xl td.mb{display:block;border-radius:8px;padding:5px 8px;margin-top:4px}.xl td.m1{grid-area:m1;background:light-dark(#fdf3e1,#33240f)!important}.xl td.m2{grid-area:m2;background:light-dark(#eef4fb,#16233a)!important}
 .xl td.mb span{display:block;font-size:11px;color:var(--mut)}.xl td.mb b{font-size:13px;font-variant-numeric:tabular-nums}
 .xl td.a{grid-area:ac;justify-content:flex-end;margin-top:2px}.xl td.a button{min-height:32px;padding:2px 14px}
-.xl tfoot tr{position:sticky;bottom:0;grid-template-areas:"nm nm nm" "m1 m2 m2";border:2px solid var(--gold);background:light-dark(#f6ead6,#3a1c24)}
+.xl tfoot tr{position:sticky;bottom:0;grid-template-areas:"nm nm" "m1 m2";border:2px solid var(--gold);background:light-dark(#f6ead6,#3a1c24)}
 .xl tfoot td{position:static}
 .xl td.empty{display:block}
 }
