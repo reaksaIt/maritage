@@ -114,7 +114,11 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .xl td.a{grid-area:ac;display:flex;gap:6px;justify-content:flex-end;align-self:start}.xl td.a button{min-height:32px;width:40px}
 .xl tfoot tr{position:sticky;bottom:0;grid-template-areas:"nm nm" "m1 m2";border:2px solid var(--gold);background:light-dark(#f6ead6,#3a1c24)}
 .xl tfoot td{position:static}
-.xl td.empty{display:block}
+.xl td.rpt{display:grid;gap:12px}.rp1 h3{margin:0 0 6px;font-size:16px}
+.rp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.rp3>div{border-radius:10px;padding:10px 12px;border:1px solid var(--line)}.rp3 span{display:block;font-size:12px;color:var(--mut)}.rp3 b{display:block;font-size:20px;line-height:1.3}.rp3 small{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.rp3 .in{background:light-dark(#fdf3e1,#33240f)}.rp3 .rpy{background:light-dark(#eaf1fb,#152035)}.rp3 .out{background:light-dark(#e8f4ee,#12261c)}
+.empty{display:block}
 }
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:340px}
@@ -201,7 +205,7 @@ dialog::backdrop{background:#0008}
 <div class="row"><button type="button" id="imp">នាំចូល CSV</button><input type="file" id="impf" accept=".csv,.txt,text/csv" hidden><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><button type="button" id="clrn">លុបកំណត់សម្គាល់ទាំងអស់</button><span id="st2" class="loc"></span></div>
 </section>
 <section><div class="bar" style="justify-content:space-between;align-items:center"><h2 style="margin:0">របាយការណ៍</h2><select id="rp" style="flex:0 1 180px"><option value="m">តាមខែ</option><option value="y">តាមឆ្នាំ</option></select></div>
-<div class="scroll"><table class="stack"><thead><tr><th>រយៈពេល</th><th>ភ្ញៀវ</th><th>ទទួលបាន ៛</th><th>ទទួលបាន $</th><th>ចងដៃថ្មី</th><th>គេសងដៃ</th><th>នៅជំពាក់</th></tr></thead><tbody id="rb"></tbody></table></div></section>
+<div id="rb" class="rpt"></div>
 <section><h2>សរុបតាមខេត្ត</h2><div id="pv" class="prov"></div></section>
 </div>
 </main>
@@ -260,8 +264,12 @@ function render(){
  $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1 a1','គេចង ៛')}${c(T('usd'),fU,'g1 a2','គេចង $')}${c(T('thb'),fB,'g1 b1','គេចង ฿')}${c(T('retRiel'),fR,'g2 a3','យើងចង ៛')}${c(T('retUsd'),fU,'g2 a4','យើងចង $')}${c(T('retThb'),fB,'g2 b2','យើងចង ฿')}<td colspan="2"></td>${mb('គេចងយើង',T('riel'),T('usd'),'m1',T('thb'))}${mb('យើងចងគេ',T('retRiel'),T('retUsd'),'m2',T('retThb'))}</tr>`:'';
  const fr=a.reduce((s,r)=>s+(+r.riel||0),0),fu=a.reduce((s,r)=>s+(+r.usd||0),0);
  $('sub').textContent=a.length!==rows.length?`បង្ហាញ ${kh(a.length)} នាក់ · ${fR(fr)} · ${fU(fu)}`:'';
- const yr=$('rp').value==='y',G={};rows.forEach(r=>{const d=dOf(r),k=yr?d.slice(0,4):d.slice(0,7);const o=G[k]=G[k]||{n:0,r:0,u:0,b:0,nw:0,rp:0,ow:0};o.n++;o.r+=+r.riel||0;o.u+=+r.usd||0;o.b+=+r.thb||0;const t=st(r);if(t==='repay')o.rp++;else o.nw++;if(t==='owe')o.ow++});
- $('rb').innerHTML=Object.keys(G).sort().reverse().map(k=>{const o=G[k],[y,m]=k.split('-');return `<tr><td><b>${yr?'ឆ្នាំ '+kh(y):MON[m-1]+' '+kh(y)}</b></td><td class="n">${kh(o.n)}</td><td class="n">${fR(o.r)}</td><td class="n">${fU(o.u)}${o.b?'<br>'+fB(o.b):''}</td><td class="n">${kh(o.nw)}</td><td class="n">${kh(o.rp)}</td><td class="n">${kh(o.ow)}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">មិនទាន់មានទិន្នន័យ</td></tr>';
+ {const yr=$('rp').value==='y',G={},pk=d=>yr?d.slice(0,4):d.slice(0,7),gp=k=>G[k]=G[k]||{nw:{n:0,r:0,u:0,b:0},rp:{n:0,r:0,u:0,b:0},out:{n:0,r:0,u:0,b:0}},add=(o,R,U,B)=>{o.n++;o.r+=+R||0;o.u+=+U||0;o.b+=+B||0};
+ rows.forEach(r=>{const t=st(r);add(gp(pk(dOf(r)))[t==='repay'?'rp':'nw'],r.riel,r.usd,r.thb);if(t==='done')add(gp(pk(r.retDate||dOf(r))).out,r.retRiel,r.retUsd,r.retThb)});
+ const am=o=>[fR(o.r),o.u?fU(o.u):'',o.b?fB(o.b):''].filter(Boolean).join(' · ');
+ const box=(cl,l,o)=>`<div class="${cl}"><span>${l}</span><b>${o.n} នាក់</b><small>${o.n?am(o):'—'}</small></div>`;
+ $('rb').innerHTML=Object.keys(G).sort().reverse().map(k=>{const o=G[k],[y,m]=k.split('-');return `<div class="rp1"><h3>${yr?'ឆ្នាំ '+y:MON[m-1]+' '+y}</h3><div class="rp3">${box('in','គេចងដៃថ្មី',o.nw)}${box('rpy','គេសងដៃយើង',o.rp)}${box('out','យើងទៅសងគេ',o.out)}</div></div>`}).join('')||'<p class="empty">មិនទាន់មានទិន្នន័យ</p>';}
+
  const g={};rows.forEach(r=>{const k=r.province||'មិនបានបញ្ជាក់';g[k]=g[k]||{n:0,v:0,r:0,u:0,b:0};g[k].n++;g[k].b+=+r.thb||0;g[k].r+=+r.riel||0;g[k].u+=+r.usd||0;g[k].v+=(+r.usd||0)+(+r.riel||0)/rate});
  const gs=Object.entries(g).sort((a,b)=>b[1].v-a[1].v),mx=gs[0]?.[1].v||1;
  $('pv').innerHTML=gs.length?gs.map(([k,o])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,o.v/mx*100)}%"></i><span class="loc">${kh(o.n)} នាក់ · ${fR(o.r)} · ${fU(o.u)}${o.b?' · '+fB(o.b):''}</span></div>`).join(''):'<p class="loc">មិនទាន់មានទិន្នន័យ</p>';
