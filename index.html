@@ -34,9 +34,11 @@ dialog.pd{max-width:560px;width:calc(100% - 24px)}
 .tot span{color:var(--mut);font-size:12px}
 #auth form{position:static}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1180px){main{grid-template-columns:280px minmax(0,1fr);align-items:start}form{position:sticky;top:16px}}
+@media(min-width:1180px){main{grid-template-columns:330px minmax(0,1fr);align-items:start}form{position:sticky;top:16px}}
 section,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 #f{padding:14px}#f h2{font-size:17px;margin-bottom:4px}#f label{font-size:12px;margin-top:6px}#f input,#f select{min-height:36px;padding:5px 9px;font-size:14px;border-radius:8px}#f .two,#f .three{gap:8px}#f .row{margin-top:10px}#f button{min-height:38px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#f select{padding-inline-end:4px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 h2{font-size:19px;margin:0 0 12px;color:var(--red2)}
 label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
@@ -171,7 +173,7 @@ dialog::backdrop{background:#0008}
 </div>
 <div class="two">
 <div><label for="dt">កាលបរិច្ឆេទ</label><input id="dt" type="date"></div>
-<div><label for="typ">ប្រភេទ</label><select id="typ"><option value="new">ចងដៃថ្មី (យើងត្រូវសងវិញ)</option><option value="repay">គេសងដៃយើង</option></select></div>
+<div><label for="typ">ប្រភេទ</label><select id="typ"><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option></select></div>
 </div>
 <div id="pbox"><div id="pq"><label for="paid">យើងបានទៅសងដៃគេវិញឬនៅ?</label><select id="paid"><option value="0">មិនទាន់សង</option><option value="1">បានសងវិញហើយ</option></select></div>
 <div id="rbox" hidden><div class="two">
