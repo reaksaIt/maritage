@@ -41,6 +41,8 @@ dialog.pd{max-width:560px;width:calc(100% - 24px)}
 .tot b{display:block;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,1.5vw,19px);line-height:1.2;color:var(--red2);font-variant-numeric:tabular-nums}
 .tot span{color:var(--mut);font-size:12px}
 #auth form{position:static}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;background:#fff;color:#222;border:1px solid #dadce0;margin-top:4px}.gbtn:hover{background:#f6f8fa}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 2px}.or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1180px){main{grid-template-columns:330px minmax(0,1fr);align-items:start}form{position:sticky;top:16px}}
 section,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -150,6 +152,8 @@ dialog::backdrop{background:#0008}
 <div id="auth" class="w" style="max-width:420px;padding:0 16px;margin-top:-40px;position:relative;z-index:3" hidden>
 <form id="af" style="box-shadow:0 6px 20px #8b1e2d22">
 <h2 id="ah">ចូលគណនី</h2>
+<button type="button" id="gg" class="gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg> ចូលជាមួយ Google</button>
+<div class="or"><span>ឬប្រើអ៊ីមែល</span></div>
 <label for="aem">អ៊ីមែល</label><input id="aem" type="email" required autocomplete="email">
 <label for="apw">ពាក្យសម្ងាត់ (យ៉ាងតិច 6 តួ)</label><input id="apw" type="password" required minlength="6" autocomplete="current-password">
 <div class="row"><button class="p" id="ago">ចូល</button><button type="button" id="asw">មិនទាន់មានគណនី? ចុះឈ្មោះ</button></div>
@@ -452,10 +456,11 @@ $('af').addEventListener('submit',async e=>{e.preventDefault();const email=$('ae
  else if(mode==='up'&&!data.session)$('amsg').textContent='បានចុះឈ្មោះ។ សូមបើកអ៊ីមែលរបស់អ្នក ហើយចុចតំណបញ្ជាក់ រួចត្រឡប់មកចូលវិញ។';
  else $('amsg').textContent='';});
 $('afg').onclick=async()=>{const email=$('aem').value.trim();if(!email){$('amsg').textContent='សូមវាយអ៊ីមែលជាមុនសិន';return}const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('amsg').textContent=error?'មានបញ្ហា៖ '+error.message:'បានផ្ញើតំណប្តូរពាក្យសម្ងាត់ទៅអ៊ីមែលរបស់អ្នកហើយ។'};
+$('gg').onclick=async()=>{$('amsg').textContent='កំពុងបញ្ជូនទៅ Google…';const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)$('amsg').textContent=/provider is not enabled|Unsupported provider/i.test(error.message)?'មិនទាន់បើក Google ក្នុង Supabase នៅឡើយ':'មានបញ្ហា៖ '+error.message};
 $('out').onclick=()=>sb.auth.signOut();
 if(!sb){document.body.insertAdjacentHTML('beforeend','<p class="msg" style="margin:16px">មិនទាន់កំណត់ config.js (Supabase URL និង key)</p>')}
 else{
- sb.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY'){mode='reset';$('auth').hidden=false;$('app').hidden=true;$('ah').textContent='កំណត់ពាក្យសម្ងាត់ថ្មី';$('aem').hidden=true;$('aem').required=false;document.querySelector('label[for=aem]').hidden=true;$('asw').hidden=true;$('afg').hidden=true;$('ago').textContent='រក្សាពាក្យសម្ងាត់ថ្មី';$('apw').autocomplete='new-password';return}if(mode!=='reset')setTimeout(()=>show(sess),0)});
+ sb.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY'){mode='reset';$('gg').style.display='none';document.querySelector('.or').style.display='none';$('auth').hidden=false;$('app').hidden=true;$('ah').textContent='កំណត់ពាក្យសម្ងាត់ថ្មី';$('aem').hidden=true;$('aem').required=false;document.querySelector('label[for=aem]').hidden=true;$('asw').hidden=true;$('afg').hidden=true;$('ago').textContent='រក្សាពាក្យសម្ងាត់ថ្មី';$('apw').autocomplete='new-password';return}if(mode!=='reset')setTimeout(()=>show(sess),0)});
 }
 }
 </script>
