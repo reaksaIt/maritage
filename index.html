@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1a0a0d);--card:light-dark(#fff,#26121a);--ink:light-dark(#2a1015,#f6e9ea);--mut:light-dark(#7a5a5f,#c2a4a9);--red:#8b1e2d;--red2:light-dark(#8b1e2d,#c2394d);--gold:#d4a017;--line:light-dark(#ecdcc8,#4a2a32)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--red);color:#fff6e0;padding:28px 16px 84px;border-bottom:6px solid var(--gold)}
 .w{max-width:1240px;margin:0 auto}
 h1{font:400 clamp(26px,5vw,42px)/1.3 Moul,"Kantumruy Pro",serif;margin:0 0 6px;color:#ffe7a8}
@@ -61,6 +61,18 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .ga .none{font-size:15px;color:var(--mut)}
 .nt{margin:0;font-size:14px;color:var(--mut)}
 .gb{display:flex;flex-wrap:wrap;gap:8px}.gb button{min-height:38px;padding:4px 14px;font-size:14px}.gb button.p{flex:1 1 auto}
+ .xl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+.xl table{border-collapse:separate;border-spacing:0;font-size:13px;width:max-content;min-width:100%}
+.xl th,.xl td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:5px 8px;white-space:nowrap;line-height:1.4;vertical-align:middle}
+.xl th{position:sticky;top:0;z-index:2;background:light-dark(#f6ead6,#3a1c24);color:var(--ink);font-weight:700;font-size:13px;cursor:default}
+.xl th.g1{background:light-dark(#f3dfb3,#4a3414)}.xl th.g2{background:light-dark(#d9e6f5,#1d2d4a)}
+.xl td.g1{background:light-dark(#fdf6e6,#2a1e0e)}.xl td.g2{background:light-dark(#f2f7fd,#141f33)}
+.xl tbody tr:nth-child(even) td:not(.g1):not(.g2){background:light-dark(#fffcf6,#221016)}
+.xl tbody tr:hover td{background:light-dark(#fff1c9,#3d2a12)}
+.xl tfoot td{position:sticky;bottom:0;background:light-dark(#f6ead6,#3a1c24);font-weight:700;border-top:2px solid var(--gold)}
+.xl .ix{color:var(--mut);text-align:center}.xl .nm{font-weight:700}.xl .nt{color:var(--mut);max-width:16em;overflow:hidden;text-overflow:ellipsis}
+.xl .tag{font-size:12px;min-height:24px;padding:1px 8px}
+.xl td.a{display:flex;gap:4px;border-inline-end:0}.xl td.a button{min-height:28px;padding:1px 8px;font-size:12px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:340px}
 dialog::backdrop{background:#0008}
@@ -128,7 +140,7 @@ dialog::backdrop{background:#0008}
 <select id="so"><option value="ts">ថ្មីបំផុតមុន</option><option value="date">តាមថ្ងៃ</option><option value="name">តាមឈ្មោះ</option><option value="amt">ទឹកប្រាក់ច្រើនមុន</option></select>
 <select id="fs"><option value="">គ្រប់ប្រភេទ</option><option value="owe">ជំពាក់ (មិនទាន់សងវិញ)</option><option value="done">យើងបានសងវិញហើយ</option><option value="repay">គេសងដៃយើង</option></select>
 </div>
-<div id="tb" class="cards"></div>
+<div class="xl"><table><thead><tr><th>#</th><th>ឈ្មោះ</th><th class="g1">គេចងយើង ៛</th><th class="g1">គេចងយើង $</th><th class="g2">យើងចងគេ ៛</th><th class="g2">យើងចងគេ $</th><th>ភូមិ</th><th>ឃុំ</th><th>ស្រុក</th><th>ខេត្ត</th><th>ថ្ងៃ</th><th>ស្ថានភាព</th><th>កំណត់សម្គាល់</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
 <p id="sub" class="loc"></p>
 <div class="row"><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><span id="st2" class="loc"></span></div>
 </section>
@@ -174,13 +186,9 @@ function render(){
  $('dlP').innerHTML=[...new Set([...PROV,...uniq('province')])].map(x=>`<option value="${esc(x)}">`).join('');
  [['dlV','village'],['dlC','commune'],['dlD','district']].forEach(([id,k])=>$(id).innerHTML=uniq(k).map(x=>`<option value="${esc(x)}">`).join(''));
  const a=filtered();
- const amt=(R,U)=>R||U?[R?`<b>${fR(R)}</b>`:'',U?`<b>${fU(U)}</b>`:''].filter(Boolean).join('<em>+</em>'):'<span class="none">—</span>';
- $('tb').innerHTML=a.length?a.map(r=>{const t=st(r),gave=r.retRiel||r.retUsd;return `<article class="gc ${SC[t]}">
-<div class="gh"><div><h3>${esc(r.name)}</h3><div class="loc">${esc(locStr(r))||'—'}</div></div><span class="tag ${SC[t]}">${SL[t]}</span></div>
-<div class="ga"><div class="in"><span>គេចងយើង</span>${amt(r.riel,r.usd)}<small>${fD(dOf(r))}</small></div>
-<div class="out"><span>${t==='repay'?'យើងធ្លាប់ចងគេ':'យើងចងគេវិញ'}</span>${gave?amt(r.retRiel,r.retUsd):`<span class="none">${t==='owe'?'មិនទាន់ចង':'—'}</span>`}<small>${r.retDate?fD(r.retDate):''}</small></div></div>
-${r.note?`<p class="nt">${esc(r.note)}</p>`:''}
-<div class="gb">${t==='owe'?`<button class="p" data-t="${esc(r.id)}">កត់ត្រាការចងគេវិញ</button>`:''}<button data-e="${esc(r.id)}">កែ</button><button data-d="${esc(r.id)}">លុប</button></div></article>`}).join(''):`<p class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</p>`;
+ const c=(v,f,cl='')=>`<td class="n ${cl}">${v?f(v):''}</td>`,T=k=>a.reduce((x,r)=>x+(+r[k]||0),0);
+ $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td>${esc(r.village||'')}</td><td>${esc(r.commune||'')}</td><td>${esc(r.district||'')}</td><td>${esc(r.province||'')}</td><td class="dt">${fD(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="nt">${esc(r.note||'')}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="14" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
+ $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1')}${c(T('usd'),fU,'g1')}${c(T('retRiel'),fR,'g2')}${c(T('retUsd'),fU,'g2')}<td colspan="8"></td></tr>`:'';
  const fr=a.reduce((s,r)=>s+(+r.riel||0),0),fu=a.reduce((s,r)=>s+(+r.usd||0),0);
  $('sub').textContent=a.length!==rows.length?`បង្ហាញ ${kh(a.length)} នាក់ · ${fR(fr)} · ${fU(fu)}`:'';
  const yr=$('rp').value==='y',G={};rows.forEach(r=>{const d=dOf(r),k=yr?d.slice(0,4):d.slice(0,7);const o=G[k]=G[k]||{n:0,r:0,u:0,nw:0,rp:0,ow:0};o.n++;o.r+=+r.riel||0;o.u+=+r.usd||0;const t=st(r);if(t==='repay')o.rp++;else o.nw++;if(t==='owe')o.ow++});
