@@ -325,6 +325,7 @@ $('vc').onclick=()=>$('vdlg').close();
 $('ve').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(r)openEdit(r)};
 $('vr').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;openEdit(r);$('paid').value='1';$('rr').value=r.riel||'';$('ru').value=r.usd||'';$('rt').value=r.thb||'';$('rd').value=today();vis();$('fh').textContent='កត់ត្រាការសងដៃ៖ '+r.name;$('rr').focus()};
 $('vd').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;delId=r.id;$('dq').textContent='លុប “'+r.name+'” ចេញពីបញ្ជី?';$('dlg').showModal()};
+document.querySelectorAll('dialog').forEach(dg=>{let down=false;dg.addEventListener('mousedown',e=>{down=e.target===dg});dg.addEventListener('click',e=>{if(e.target!==dg||!down)return;const b=dg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dg.close()})});
 $('dn').onclick=()=>$('dlg').close();
 $('dy').onclick=async()=>{$('dlg').close();if(db&&delId){try{await db.doc('gifts/'+delId).delete()}catch(e){$('st2').textContent='លុបមិនបាន'}}delId=null};
 $('so').addEventListener('input',()=>{sortK=$('so').value;sortD=sortK==='name'?1:-1;render()});
