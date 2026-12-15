@@ -109,12 +109,12 @@ dialog::backdrop{background:#0008}
 <div><label for="usd">ប្រាក់ដុល្លារ ($)</label><input id="usd" type="number" inputmode="decimal" min="0" step="0.01"></div>
 </div>
 <div class="two">
-<div><label for="vil">ភូមិ</label><input id="vil" list="dlV"></div>
-<div><label for="com">ឃុំ/សង្កាត់</label><input id="com" list="dlC"></div>
+<div><label for="pro">ខេត្ត/រាជធានី</label><input id="pro" list="dlP" placeholder="ជ្រើសខេត្តមុន"></div>
+<div><label for="dis">ស្រុក/ខណ្ឌ/ក្រុង</label><input id="dis" list="dlD"></div>
 </div>
 <div class="two">
-<div><label for="dis">ស្រុក/ខណ្ឌ</label><input id="dis" list="dlD"></div>
-<div><label for="pro">ខេត្ត/រាជធានី</label><input id="pro" list="dlP"></div>
+<div><label for="com">ឃុំ/សង្កាត់</label><input id="com" list="dlC"></div>
+<div><label for="vil">ភូមិ</label><input id="vil" list="dlV"></div>
 </div>
 <div class="two">
 <div><label for="dt">កាលបរិច្ឆេទ</label><input id="dt" type="date"></div>
@@ -183,8 +183,7 @@ function render(){
  $('tR').textContent=fR(R);{const gr=rows.reduce((s,r)=>s+(+r.retRiel||0),0),gu=rows.reduce((s,r)=>s+(+r.retUsd||0),0);$('tG').textContent=fR(gr);$('tG2').textContent=fU(gu)}$('tU').textContent=fU(U);$('tN').textContent=kh(rows.length)+' នាក់';{const c={owe:0,done:0,repay:0};rows.forEach(r=>c[st(r)]++);$('tP').textContent=`ចងដៃថ្មី ${kh(c.owe+c.done)} · គេសងដៃ ${kh(c.repay)}`;const o=rows.filter(r=>st(r)==='owe');$('tO').textContent=fR(o.reduce((s,r)=>s+(+r.riel||0),0))+' + '+fU(o.reduce((s,r)=>s+(+r.usd||0),0));$('tO2').textContent=`${kh(c.owe)} មិនទាន់សង · ${kh(c.done)} សងរួច`}$('tAll').textContent=fU(U+R/rate);
  opts($('fp'),uniq('province'),'គ្រប់ខេត្ត');
  const p=$('fp').value;opts($('fd'),[...new Set(rows.filter(r=>!p||r.province===p).map(r=>r.district).filter(Boolean))].sort(),'គ្រប់ស្រុក');
- $('dlP').innerHTML=[...new Set([...PROV,...uniq('province')])].map(x=>`<option value="${esc(x)}">`).join('');
- [['dlV','village'],['dlC','commune'],['dlD','district']].forEach(([id,k])=>$(id).innerHTML=uniq(k).map(x=>`<option value="${esc(x)}">`).join(''));
+ lists();
  const a=filtered();
  const c=(v,f,cl='')=>`<td class="n ${cl}">${v?f(v):''}</td>`,T=k=>a.reduce((x,r)=>x+(+r[k]||0),0);
  $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td>${esc(r.village||'')}</td><td>${esc(r.commune||'')}</td><td>${esc(r.district||'')}</td><td>${esc(r.province||'')}</td><td class="dt">${fD(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="nt">${esc(r.note||'')}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="14" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
@@ -198,6 +197,27 @@ function render(){
  $('pv').innerHTML=gs.length?gs.map(([k,o])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,o.v/mx*100)}%"></i><span class="loc">${kh(o.n)} នាក់ · ${fR(o.r)} · ${fU(o.u)}</span></div>`).join(''):'<p class="loc">មិនទាន់មានទិន្នន័យ</p>';
 }
 function vis(){const rp=$('typ').value==='repay';$('pq').hidden=rp;$('rbox').hidden=!rp&&$('paid').value!=='1';$('rrl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (៛)':'ប្រាក់យើងចងគេ (៛)';$('rul').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន ($)':'ប្រាក់យើងចងគេ ($)';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ'}
+let GZ=null;
+const nz=v=>String(v||'').replace(/\s+/g,'').replace(/ដ/g,'ត');
+const fz=(a,v)=>v&&a?a.find(x=>nz(x[0])===nz(v)):null;
+const opt=(id,vals)=>{const h=[...new Set(vals.filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');if($(id).innerHTML!==h)$(id).innerHTML=h};
+const usedIn=(k,pk,pv)=>rows.filter(r=>!pv||nz(r[pk])===nz(pv)).map(r=>r[k]);
+function lists(){
+ const P=$('pro').value,D=$('dis').value,C=$('com').value;
+ const p=fz(GZ,P),d=p?fz(p[1],D):null,c=d?fz(d[1],C):null;
+ opt('dlP',[...(GZ||PROV.map(x=>[x])).map(x=>x[0]),...uniq('province')]);
+ opt('dlD',[...(p?p[1]:P?[]:(GZ||[]).flatMap(x=>x[1])).map(x=>x[0]),...usedIn('district','province',P)]);
+ opt('dlC',[...(d?d[1]:[]).map(x=>x[0]),...usedIn('commune','district',D)]);
+ opt('dlV',[...(c?c[1]:[]),...usedIn('village','commune',C)]);
+}
+function upfill(){
+ if(!GZ)return;
+ if($('dis').value&&!$('pro').value){const m=GZ.filter(p=>fz(p[1],$('dis').value));if(m.length===1)$('pro').value=m[0][0]}
+ if($('com').value&&!$('dis').value){const m=[];GZ.forEach(p=>p[1].forEach(d=>{if(fz(d[1],$('com').value))m.push([p,d])}));if(m.length===1){$('dis').value=m[0][1][0];if(!$('pro').value)$('pro').value=m[0][0][0]}}
+ lists();
+}
+['pro','dis','com'].forEach(id=>{$(id).addEventListener('input',lists);$(id).addEventListener('change',upfill)});
+fetch('places.json').then(r=>r.json()).then(j=>{GZ=j;lists()}).catch(()=>{});
 function clearForm(){$('f').reset();$('dt').value=today();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('st').textContent='មិនអាចរក្សាទុកបានទេ';return}

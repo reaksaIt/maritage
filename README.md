@@ -13,3 +13,6 @@
 3. Project Settings › API › ចម្លង Project URL និង anon public key ទៅដាក់ក្នុង `config.js`
 4. Authentication › URL Configuration › ដាក់អាសយដ្ឋានគេហទំព័រ (ឧ. https://xxx.vercel.app) ជា Site URL
 5. ដាក់ថតនេះលើ Vercel / Netlify (អូសទម្លាក់ថតក្នុង https://app.netlify.com/drop ក៏បាន)
+
+## ទិន្នន័យទីតាំង
+`places.json` (ខេត្ត › ស្រុក › ឃុំ › ភូមិ ជាភាសាខ្មែរ) ទាញចេញពីកញ្ចប់ npm [cambodia-gazetteer](https://www.npmjs.com/package/cambodia-gazetteer) (MIT) ដែលមានប្រភពពី NCDD gazetteer។
