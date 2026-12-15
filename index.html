@@ -23,7 +23,7 @@ header p{margin:0;opacity:.9}
 .tot span{color:var(--mut);font-size:12px}
 #auth form{position:static}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:960px){main{grid-template-columns:320px minmax(0,1fr);align-items:start}form{position:sticky;top:16px}}
+@media(min-width:1180px){main{grid-template-columns:320px minmax(0,1fr);align-items:start}form{position:sticky;top:16px}}
 section,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 h2{font-size:19px;margin:0 0 12px;color:var(--red2)}
 label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
@@ -72,7 +72,7 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .xl tfoot td{position:sticky;bottom:0;background:light-dark(#f6ead6,#3a1c24);font-weight:700;border-top:2px solid var(--gold)}
 .xl .ix{color:var(--mut);text-align:center}.xl .nm{font-weight:700}.xl .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px;white-space:normal}
 .xl td.ad,.xl td.nm{white-space:normal;min-width:7em}.xl td.ad{color:var(--mut);font-size:12px;min-width:9em}
-.xl th{white-space:normal;vertical-align:bottom;line-height:1.3}
+.xl th{vertical-align:bottom;line-height:1.3}.xl th.gc2{text-align:center}.xl tr.h2 th{top:24px;font-weight:500;font-size:12px}
 .xl .tag{font-size:12px;min-height:24px;padding:1px 8px}
 .xl td.a{display:flex;gap:4px;border-inline-end:0}.xl td.a button{min-height:28px;padding:1px 8px;font-size:12px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
@@ -142,7 +142,7 @@ dialog::backdrop{background:#0008}
 <select id="so"><option value="ts">ថ្មីបំផុតមុន</option><option value="date">តាមថ្ងៃ</option><option value="name">តាមឈ្មោះ</option><option value="amt">ទឹកប្រាក់ច្រើនមុន</option></select>
 <select id="fs"><option value="">គ្រប់ប្រភេទ</option><option value="owe">ជំពាក់ (មិនទាន់សងវិញ)</option><option value="done">យើងបានសងវិញហើយ</option><option value="repay">គេសងដៃយើង</option></select>
 </div>
-<div class="xl"><table><thead><tr><th>#</th><th>ឈ្មោះ</th><th class="g1">គេចងយើង ៛</th><th class="g1">គេចងយើង $</th><th class="g2">យើងចងគេ ៛</th><th class="g2">យើងចងគេ $</th><th>អាសយដ្ឋាន</th><th>ថ្ងៃ</th><th>ស្ថានភាព</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+<div class="xl"><table><thead><tr><th rowspan="2">#</th><th rowspan="2">ឈ្មោះ</th><th colspan="2" class="g1 gc2">គេចងយើង</th><th colspan="2" class="g2 gc2">យើងចងគេ</th><th rowspan="2">អាសយដ្ឋាន</th><th rowspan="2">ថ្ងៃ</th><th rowspan="2">ស្ថានភាព</th><th rowspan="2"></th></tr><tr class="h2"><th class="g1">រៀល</th><th class="g1">ដុល្លារ</th><th class="g2">រៀល</th><th class="g2">ដុល្លារ</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
 <p id="sub" class="loc"></p>
 <div class="row"><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><span id="st2" class="loc"></span></div>
 </section>
@@ -164,6 +164,7 @@ const fU=n=>'$'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dOf=r=>{if(r.date)return r.date;const d=new Date(r.ts||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const fS=s=>{const[y,m,d]=s.split('-');return kh(d+'/'+m+'/'+y.slice(2))};
 const fD=s=>{const[y,m,d]=s.split('-');return kh(+d)+' '+MON[m-1]+' '+kh(y)};
 const st=r=>r.type==='repay'?'repay':r.paid?'done':'owe';
 const SL={owe:'មិនទាន់សង',done:'សងហើយ',repay:'គេសងដៃ'},SC={owe:'n',done:'y',repay:'r'};
@@ -188,7 +189,7 @@ function render(){
  lists();
  const a=filtered();
  const c=(v,f,cl='')=>`<td class="n ${cl}">${v?f(v):''}</td>`,T=k=>a.reduce((x,r)=>x+(+r[k]||0),0);
- $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}${r.note?`<small>${esc(r.note)}</small>`:''}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td class="ad">${esc(locStr(r))}</td><td class="dt">${fD(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="10" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
+ $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr><td class="ix">${kh(n+1)}</td><td class="nm">${esc(r.name)}${r.note?`<small>${esc(r.note)}</small>`:''}</td>${c(r.riel,fR,'g1')}${c(r.usd,fU,'g1')}${c(r.retRiel,fR,'g2')}${c(r.retUsd,fU,'g2')}<td class="ad">${esc(locStr(r))}</td><td class="dt">${fS(dOf(r))}</td><td>${t==='owe'?`<button class="tag n" data-t="${esc(r.id)}" title="ចុចដើម្បីកត់ត្រាការចងគេវិញ">${SL[t]}</button>`:`<span class="tag ${SC[t]}">${SL[t]}</span>`}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ">កែ</button><button data-d="${esc(r.id)}" aria-label="លុប">លុប</button></td></tr>`}).join(''):`<tr><td colspan="10" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
  $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1')}${c(T('usd'),fU,'g1')}${c(T('retRiel'),fR,'g2')}${c(T('retUsd'),fU,'g2')}<td colspan="4"></td></tr>`:'';
  const fr=a.reduce((s,r)=>s+(+r.riel||0),0),fu=a.reduce((s,r)=>s+(+r.usd||0),0);
  $('sub').textContent=a.length!==rows.length?`បង្ហាញ ${kh(a.length)} នាក់ · ${fR(fr)} · ${fU(fu)}`:'';
