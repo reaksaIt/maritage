@@ -28,7 +28,7 @@ header p{margin:0;opacity:.9}
 header{background-size:cover;background-position:center;position:relative}
 header.cv{background-image:linear-gradient(#0000,#000a),var(--cvimg);padding-top:64px}
 header.cv h1{text-shadow:0 2px 8px #000a}
-.hw{display:flex;gap:16px;align-items:center}
+.hw{display:flex;gap:16px;align-items:center;padding-inline-end:48px}
 #av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex:none;background:#fff}
 .hb{min-height:32px;padding:2px 12px;font-size:13px;background:#fff2;color:#fff;border-color:#fff6}
 dialog.pd{max-width:560px;width:calc(100% - 24px)}
@@ -41,6 +41,13 @@ dialog.pd{max-width:560px;width:calc(100% - 24px)}
 .tot b{display:block;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,1.5vw,19px);line-height:1.2;color:var(--red2);font-variant-numeric:tabular-nums}
 .tot span{color:var(--mut);font-size:12px}
 #auth form{position:static}
+#ubar{position:absolute;top:12px;right:12px;z-index:20}
+#mb{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:#0003;color:#fff;border:1px solid #fff5;backdrop-filter:blur(4px)}
+#menu{position:absolute;right:0;top:52px;min-width:230px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:8px;display:grid;gap:4px}
+#menu[hidden]{display:none}
+#menu button{text-align:start;border:0;background:none;min-height:42px;border-radius:8px;padding:6px 10px;color:var(--ink)}#menu button:hover{background:light-dark(#f6ead6,#3a1c24)}
+#menu select{min-height:38px;font-size:14px}.mu{font-size:12px;color:var(--mut);padding:4px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:2px;overflow-wrap:anywhere}
+.member #menu .own{display:none!important}
 .member .own,.member button[data-d],.member #vd,.member #clrn,.member #imode option[value=replace]{display:none!important}
 .mlist{list-style:none;padding:0;margin:0;display:grid;gap:6px}.mlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}.mlist button{min-height:32px;font-size:13px}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;background:#fff;color:#222;border:1px solid #dadce0;margin-top:4px}.gbtn:hover{background:#f6f8fa}
@@ -140,7 +147,8 @@ dialog::backdrop{background:#0008}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header id="hd"><div class="w hw"><img id="av" alt="" hidden><div><h1 id="ht">បញ្ជីចំណងដៃអាពាហ៍ពិពាហ៍</h1><p id="hs">កត់ត្រាឈ្មោះភ្ញៀវ ចំនួនទឹកប្រាក់ និងអាសយដ្ឋាន</p><p id="irole" hidden style="margin:6px 0 0;font-size:13px;opacity:.9">អ្នកជាសមាជិកនៃបញ្ជីនេះ (បញ្ចូល និងកែបាន)</p><p id="ubar" hidden style="margin-top:10px"><span id="uem"></span> <button type="button" id="inst" class="hb" hidden>ដំឡើងកម្មវិធី</button> <select id="lsw" class="hb" hidden style="color-scheme:dark;width:auto;min-height:32px;padding:2px 8px;font-size:13px;color:#fff;background:#fff2"></select> <button type="button" id="mem" class="hb own">សមាជិក</button> <button type="button" id="pf" class="hb own">កែប្រវត្តិរូប</button> <button type="button" id="out" class="hb">ចាកចេញ</button></p></div></div></header>
+<header id="hd"><div class="w hw"><img id="av" alt="" hidden><div><h1 id="ht">បញ្ជីចំណងដៃអាពាហ៍ពិពាហ៍</h1><p id="hs">កត់ត្រាឈ្មោះភ្ញៀវ ចំនួនទឹកប្រាក់ និងអាសយដ្ឋាន</p><p id="irole" hidden style="margin:6px 0 0;font-size:13px;opacity:.9">អ្នកជាសមាជិកនៃបញ្ជីនេះ (បញ្ចូល និងកែបាន)</p></div></div><div id="ubar" hidden><button type="button" id="mb" aria-label="ម៉ឺនុយ" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<div id="menu" hidden><div id="uem" class="mu"></div><select id="lsw" hidden></select><button type="button" id="inst" hidden>📲 ដំឡើងកម្មវិធី</button><button type="button" id="mem" class="own">👥 សមាជិក</button><button type="button" id="pf" class="own">✏️ កែប្រវត្តិរូប</button><button type="button" id="out">↩ ចាកចេញ</button></div></div></header>
 <dialog id="pdlg" class="pd"><form id="pform" method="dialog">
 <h2>ប្រវត្តិរូប</h2>
 <div class="pcv" id="pcv"><img id="pav" alt=""></div>
@@ -482,6 +490,10 @@ $('af').addEventListener('submit',async e=>{e.preventDefault();const email=$('ae
  else $('amsg').textContent='';});
 $('afg').onclick=async()=>{const email=$('aem').value.trim();if(!email){$('amsg').textContent='សូមវាយអ៊ីមែលជាមុនសិន';return}const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('amsg').textContent=error?'មានបញ្ហា៖ '+error.message:'បានផ្ញើតំណប្តូរពាក្យសម្ងាត់ទៅអ៊ីមែលរបស់អ្នកហើយ។'};
 $('gg').onclick=async()=>{$('amsg').textContent='កំពុងបញ្ជូនទៅ Google…';const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)$('amsg').textContent=/provider is not enabled|Unsupported provider/i.test(error.message)?'មិនទាន់បើក Google ក្នុង Supabase នៅឡើយ':'មានបញ្ហា៖ '+error.message};
+$('mb').onclick=e=>{e.stopPropagation();const h=!$('menu').hidden;$('menu').hidden=h;$('mb').setAttribute('aria-expanded',String(!h))};
+$('av').style.cursor='pointer';$('av').onclick=e=>{if(!$('ubar').hidden)$('mb').onclick(e)};
+document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))$('menu').hidden=true});
+$('menu').addEventListener('click',e=>{if(e.target.closest('button'))$('menu').hidden=true});
 $('out').onclick=()=>sb.auth.signOut();
 if(!sb){document.body.insertAdjacentHTML('beforeend','<p class="msg" style="margin:16px">មិនទាន់កំណត់ config.js (Supabase URL និង key)</p>')}
 else{
