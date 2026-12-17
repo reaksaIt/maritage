@@ -157,6 +157,8 @@ dialog::backdrop{background:#0008}
 <div class="pcv" id="pcv"><img id="pav" alt=""></div>
 <div class="two"><div><label for="pgr">ឈ្មោះកូនកំលោះ</label><input id="pgr"></div><div><label for="pbr">ឈ្មោះកូនក្រមុំ</label><input id="pbr"></div></div>
 <div class="two"><div><label for="pwd">ថ្ងៃរៀបការ</label><input id="pwd" type="date"></div><div><label for="ppl">ទីកន្លែង</label><input id="ppl"></div></div>
+<p class="loc" style="margin:2px 0 6px">ថ្ងៃរៀបការនឹងក្លាយជាកាលបរិច្ឆេទលំនាំដើម ពេលបញ្ចូលចំណងដៃថ្មី ឬនាំចូល CSV ដែលគ្មានកាលបរិច្ឆេទ។</p>
+<div class="row" id="pfr" hidden><button type="button" id="pfill"></button><span id="pfst" class="loc"></span></div>
 <label for="pavf">រូបប្រវត្តិរូប</label><input id="pavf" type="file" accept="image/*">
 <label for="pcvf">រូប Cover</label><input id="pcvf" type="file" accept="image/*">
 <div class="row"><button type="button" id="pavx">លុបរូបប្រវត្តិរូប</button><button type="button" id="pcvx">លុបរូប Cover</button></div>
@@ -327,7 +329,8 @@ function upfill(){
 }
 ['pro','dis','com'].forEach(id=>{$(id).addEventListener('input',lists);$(id).addEventListener('change',upfill)});
 fetch('places.json').then(r=>r.json()).then(j=>{GZ=j;lists()}).catch(()=>{});
-function clearForm(){$('f').reset();$('dt').value=today();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
+const defDate=()=>(prof&&prof.date)||today();
+function clearForm(){$('f').reset();$('dt').value=defDate();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('st').textContent='មិនអាចរក្សាទុកបានទេ';return}
  const d={name:$('nm').value.trim(),riel:+$('riel').value||0,usd:+$('usd').value||0,thb:+$('thb').value||0,village:$('vil').value.trim(),commune:$('com').value.trim(),district:$('dis').value.trim(),province:$('pro').value.trim(),note:$('note').value.trim(),date:$('dt').value||today(),type:$('typ').value};d.paid=d.type==='new'&&$('paid').value==='1';if(d.paid||d.type==='repay'){d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||(d.paid?today():'')}
@@ -402,7 +405,7 @@ $('impf').onchange=async e=>{const file=e.target.files[0];if(!file)return;
  a.slice(1).forEach((row,i)=>{const o={};row.forEach((v,j)=>{if(H[j])o[H[j]]=v.trim()});if(!o.name)return;
   let note=o.note||'',thb=num(o.thb);if(!thb){const m=ad(note).match(/(\d[\d,.]*)\s*(បាត|฿)/);if(m){thb=num(m[1]);note=note.replace(/;?\s*[\d០-៩][\d០-៩,.]*\s*(បាត|฿)\s*;?/,'; ').replace(/^[;\s]+|[;\s]+$/g,'').replace(/;\s*;/g,';')}}
   const sv=o.status||'',type=/គេសង/.test(sv)?'repay':'new',paid=type==='new'&&/សងហើយ|បានសង|សងវិញ/.test(sv)&&!/មិនទាន់/.test(sv);
-  const d={name:o.name,riel:num(o.riel),usd:num(o.usd),thb,village:o.village||'',commune:o.commune||'',district:o.district||'',province:o.province||'',note,date:dt(o.date),type,paid,ts:base+i};
+  const d={name:o.name,riel:num(o.riel),usd:num(o.usd),thb,village:o.village||'',commune:o.commune||'',district:o.district||'',province:o.province||'',note,date:dt(o.date)||(prof&&prof.date)||'',type,paid,ts:base+i};
   const rr=num(o.retRiel),ru=num(o.retUsd),rt=num(o.retThb);if(rr||ru||rt||paid){d.retRiel=rr;d.retUsd=ru;d.retThb=rt;d.retDate=dt(o.retDate)}
   pend.push(d)});
  const have=new Set(rows.map(key));dupN=pend.filter(d=>have.has(key(d))).length;
@@ -446,15 +449,26 @@ function paintProf(){const p=prof||{};
  if(p.avatar){$('av').src=p.avatar;$('av').hidden=false}else{$('av').hidden=true;$('av').removeAttribute('src')}
  const names=[p.groom,p.bride].filter(Boolean).join(' & ');
  $('ht').innerHTML=names?'<small class="hk">អាពាហ៍ពិពាហ៍</small>'+[p.groom,p.bride].filter(Boolean).map(n=>'<span class="nw">'+esc(n)+'</span>').join('<span class="amp"> &amp; </span>'):'បញ្ជីចំណងដៃអាពាហ៍ពិពាហ៍';
+ if(!edit&&!$('nm').value)$('dt').value=defDate();
  $('hs').textContent=[fmtW(p.date),p.place].filter(Boolean).join(' · ')||'កត់ត្រាឈ្មោះភ្ញៀវ ចំនួនទឹកប្រាក់ និងអាសយដ្ឋាន';
 }
 
 function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function paintP(){const c=pnew.cover;$('pcv').style.backgroundImage=c?`url("${c}")`:'';if(pnew.avatar)$('pav').src=pnew.avatar;else $('pav').removeAttribute('src')}
-$('pf').onclick=()=>{pnew={...prof};$('pgr').value=prof.groom||'';$('pbr').value=prof.bride||'';$('pwd').value=prof.date||'';$('ppl').value=prof.place||'';$('pavf').value='';$('pcvf').value='';$('pst').textContent='';paintP();$('pdlg').showModal()};
+$('pf').onclick=()=>{pnew={...prof};$('pgr').value=prof.groom||'';$('pbr').value=prof.bride||'';$('pwd').value=prof.date||'';$('ppl').value=prof.place||'';$('pavf').value='';$('pcvf').value='';$('pst').textContent='';paintP();pfPaint();$('pdlg').showModal()};
 $('pcl').onclick=()=>$('pdlg').close();
 $('pavf').onchange=async e=>{const f=e.target.files[0];if(f){pnew.avatar=await shrink(f,320,.85);paintP()}};
 $('pcvf').onchange=async e=>{const f=e.target.files[0];if(f){pnew.cover=await shrink(f,1400,.78);paintP()}};
+const noDate=()=>rows.filter(r=>!r.date);
+let pfArm=false;
+function pfPaint(){const n=noDate().length,d=$('pwd').value;pfArm=false;$('pfr').hidden=!(n&&d);$('pfill').disabled=false;$('pfill').textContent=`ដាក់ថ្ងៃរៀបការ ជាកាលបរិច្ឆេទចងដៃ ឲ្យភ្ញៀវ ${kh(n)} នាក់ ដែលគ្មានកាលបរិច្ឆេទ`;$('pfst').textContent=''}
+$('pwd').addEventListener('input',pfPaint);
+$('pfill').onclick=async()=>{const d=$('pwd').value,w=noDate();if(!d||!w.length)return;
+ if(!pfArm){pfArm=true;$('pfill').textContent=`បញ្ជាក់៖ ដាក់ ${fmtW(d)} ឲ្យ ${kh(w.length)} នាក់`;return}
+ $('pfill').disabled=true;let done=0;
+ try{for(let i=0;i<w.length;i+=200){const chunk=w.slice(i,i+200).map(r=>{const{id,...x}=r;x.date=d;return{id,ledger_id:L.id,data:x}});const{error}=await sb.from('gifts').upsert(chunk);if(error)throw error;done+=chunk.length;$('pfst').textContent=`${kh(done)} / ${kh(w.length)}`}
+  await load();$('pfr').hidden=true;$('pst').textContent=`បានដាក់កាលបរិច្ឆេទឲ្យ ${kh(done)} នាក់ ✓`}
+ catch(err){$('pfst').textContent='មិនបាន៖ '+(err.message||err);$('pfill').disabled=false;pfArm=false;load()}};
 $('pavx').onclick=()=>{delete pnew.avatar;$('pavf').value='';paintP()};
 $('pcvx').onclick=()=>{delete pnew.cover;$('pcvf').value='';paintP()};
 $('pform').addEventListener('submit',async e=>{e.preventDefault();
