@@ -61,6 +61,13 @@ section,form{background:var(--card);border:1px solid var(--line);border-radius:1
 #f{padding:14px}#f h2{font-size:17px;margin-bottom:4px}#f label{font-size:12px;margin-top:6px}#f input,#f select{min-height:36px;padding:5px 9px;font-size:14px;border-radius:8px}#f .two,#f .three{gap:8px}#f .row{margin-top:10px}#f button{min-height:38px}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #f select{padding-inline-end:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;margin:0 0 4px}
+.seg button{border:0;border-radius:8px;min-height:34px;padding:4px 6px;font-size:13px;background:transparent;color:var(--mut);line-height:1.3}
+.seg button.on{background:var(--red2);color:#fff;font-weight:600}
+.thint{margin:0 0 6px;font-size:12px}
+fieldset.grp{border:1px solid var(--line);border-radius:10px;padding:2px 10px 10px;margin:8px 0;min-width:0}
+fieldset.grp legend{font-size:13px;font-weight:600;color:var(--red2);padding:0 4px}
+fieldset.grp.g2 legend{color:#1f7a4d}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 h2{font-size:19px;margin:0 0 12px;color:var(--red2)}
 label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
@@ -190,12 +197,15 @@ dialog::backdrop{background:#0008}
 <main>
 <form id="f" autocomplete="off">
 <h2 id="fh">បញ្ចូលចំណងដៃថ្មី</h2>
+<div class="seg" id="tseg"><button type="button" data-ty="new">ចងដៃថ្មី</button><button type="button" data-ty="repay">គេសងដៃយើង</button><button type="button" data-ty="out">យើងចងដៃគេមុន</button></div>
+<select id="typ" hidden><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option><option value="out">យើងចងដៃគេមុន</option></select>
+<p class="loc thint" id="thint"></p>
 <label for="nm">ឈ្មោះភ្ញៀវ *</label><input id="nm" required>
-<div class="three" id="amtb">
+<fieldset class="grp" id="amtb"><legend id="amtl">ប្រាក់គេចងយើង</legend><div class="three">
 <div><label for="riel">រៀល (៛)</label><input id="riel" type="number" inputmode="numeric" min="0" step="100"></div>
 <div><label for="usd">ដុល្លារ ($)</label><input id="usd" type="number" inputmode="decimal" min="0" step="0.01"></div>
 <div><label for="thb">បាត (฿)</label><input id="thb" type="number" inputmode="decimal" min="0" step="1"></div>
-</div>
+</div><div id="dtb"><label for="dt" id="dtl">ថ្ងៃគេចង</label><input id="dt" type="date"></div></fieldset>
 <div class="two">
 <div><label for="pro">ខេត្ត/រាជធានី</label><input id="pro" list="dlP" placeholder="ជ្រើសខេត្តមុន"></div>
 <div><label for="dis">ស្រុក/ខណ្ឌ/ក្រុង</label><input id="dis" list="dlD"></div>
@@ -204,15 +214,12 @@ dialog::backdrop{background:#0008}
 <div><label for="com">ឃុំ/សង្កាត់</label><input id="com" list="dlC"></div>
 <div><label for="vil">ភូមិ</label><input id="vil" list="dlV"></div>
 </div>
-<div class="two">
-<div id="dtb"><label for="dt">កាលបរិច្ឆេទ</label><input id="dt" type="date"></div>
-<div><label for="typ">ប្រភេទ</label><select id="typ"><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option><option value="out">យើងចងដៃគេមុន</option></select></div>
-</div>
 <div id="pbox"><div id="pq"><label for="paid">យើងបានទៅសងដៃគេវិញឬនៅ?</label><select id="paid"><option value="0">មិនទាន់សង</option><option value="1">បានសងវិញហើយ</option></select></div>
-<div id="rbox" hidden><div class="two">
-<div><label for="rr" id="rrl">ប្រាក់យើងចងគេ (៛)</label><input id="rr" type="number" inputmode="numeric" min="0" step="100"></div>
-<div><label for="ru" id="rul">ប្រាក់យើងចងគេ ($)</label><input id="ru" type="number" inputmode="decimal" min="0" step="0.01"></div>
-</div><label for="rt" id="rtl">ប្រាក់យើងចងគេ (฿)</label><input id="rt" type="number" inputmode="decimal" min="0" step="1"><label for="rd" id="rdl">ថ្ងៃយើងទៅចងគេ</label><input id="rd" type="date"></div></div>
+<fieldset class="grp g2" id="rbox" hidden><legend id="rbl">ប្រាក់យើងចងគេ</legend><div class="three">
+<div><label for="rr">រៀល (៛)</label><input id="rr" type="number" inputmode="numeric" min="0" step="100"></div>
+<div><label for="ru">ដុល្លារ ($)</label><input id="ru" type="number" inputmode="decimal" min="0" step="0.01"></div>
+<div><label for="rt">បាត (฿)</label><input id="rt" type="number" inputmode="decimal" min="0" step="1"></div>
+</div><label for="rd" id="rdl">ថ្ងៃយើងទៅចងគេ</label><input id="rd" type="date"></fieldset></div>
 <label for="note">កំណត់សម្គាល់</label><input id="note">
 <div class="row"><button class="p" id="save">រក្សាទុក</button><button type="button" id="cancel" hidden>បោះបង់</button><span id="st" class="loc"></span></div>
 <datalist id="dlV"></datalist><datalist id="dlC"></datalist><datalist id="dlD"></datalist><datalist id="dlP"></datalist>
@@ -308,7 +315,9 @@ function render(){
  const gs=Object.entries(g).sort((a,b)=>b[1].v-a[1].v),mx=gs[0]?.[1].v||1;
  $('pv').innerHTML=gs.length?gs.map(([k,o])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,o.v/mx*100)}%"></i><span class="loc">${kh(o.n)} នាក់ · ${fR(o.r)} · ${fU(o.u)}${o.b?' · '+fB(o.b):''}</span></div>`).join(''):'<p class="loc">មិនទាន់មានទិន្នន័យ</p>';
 }
-function vis(){const ty=$('typ').value,rp=ty==='repay',ot=ty==='out';$('amtb').hidden=ot;$('dtb').hidden=ot;$('pq').hidden=rp||ot;$('rbox').hidden=!rp&&!ot&&$('paid').value!=='1';$('rrl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (៛)':'ប្រាក់យើងចងគេ (៛)';$('rul').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន ($)':'ប្រាក់យើងចងគេ ($)';$('rtl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (฿)':'ប្រាក់យើងចងគេ (฿)';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ';if(ot&&!$('rd').value)$('rd').value=today()}
+const TH={new:'គេមកចងដៃយើងជាលើកដំបូង (យើងត្រូវសងគេវិញពេលក្រោយ)',repay:'គេមកសងដៃយើងវិញ ព្រោះយើងធ្លាប់ទៅចងគេពីមុន',out:'យើងទៅចងដៃគេមុន (គេជំពាក់យើង)'};
+function vis(){const ty=$('typ').value,rp=ty==='repay',ot=ty==='out';document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===ty));$('thint').textContent=TH[ty]||'';$('amtb').hidden=ot;$('amtl').textContent=rp?'ប្រាក់គេសងយើង':'ប្រាក់គេចងយើង';$('dtl').textContent=rp?'ថ្ងៃគេសង':'ថ្ងៃគេចង';$('pq').hidden=rp||ot;$('rbox').hidden=!rp&&!ot&&$('paid').value!=='1';$('rbl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (បើចាំ)':'ប្រាក់យើងចងគេ';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ';if(ot&&!$('rd').value)$('rd').value=today()}
+$('tseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('typ').value=b.dataset.ty;vis()});
 let GZ=null;
 const nz=v=>String(v||'').replace(/\s+/g,'').replace(/ដ/g,'ត');
 const fz=(a,v)=>v&&a?a.find(x=>nz(x[0])===nz(v)):null;
