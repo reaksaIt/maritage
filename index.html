@@ -320,13 +320,13 @@ function render(){
 }
 const TH={new:'គេចងដៃថ្មី នៅកម្មវិធីយើង (យើងត្រូវទៅសងគេវិញពេលក្រោយ)',repay:'គេសងដៃយើង ព្រោះយើងធ្លាប់ទៅចងដៃគេពីមុន',out:'យើងទៅចងដៃគេនៅកម្មវិធីរបស់គេ (គេជំពាក់យើង)'};
 function vis(){const ty=$('typ').value,rp=ty==='repay',ot=ty==='out';document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===(ot?'out':'in')));$('tsub').hidden=ot;document.querySelectorAll('#tsub input').forEach(x=>x.checked=x.value===ty);$('thint').textContent=TH[ty]||'';$('amtb').hidden=ot;$('amtl').textContent=rp?'ប្រាក់គេសងយើង':'ប្រាក់គេចងយើង';$('dtl').textContent=rp?'ថ្ងៃគេសង':'ថ្ងៃគេចង';$('pq').hidden=rp||ot;$('rbox').hidden=!rp&&!ot&&$('paid').value!=='1';$('rbl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (បើចាំ)':'ប្រាក់យើងចងគេ';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ';if(ot&&!$('rd').value)$('rd').value=today()}
-function lentPick(){const ty=$('typ').value,on=ty==='repay'&&!edit;const L2=rows.filter(r=>st(r)==='lent');
+function lentPick(){const ty=$('typ').value,on=ty==='repay'&&!edit;const L2=rows.filter(r=>st(r)==='lent'||st(r)==='done');
  if(on){$('nm').setAttribute('list','dlN');$('dlN').innerHTML=L2.map(r=>`<option value="${esc(r.name)}">${esc([fR(+r.retRiel||0),locStr(r)].filter(Boolean).join(' · '))}</option>`).join('')}else $('nm').removeAttribute('list');
  const m=on&&L2.filter(r=>r.name.trim()===$('nm').value.trim());
- if(m&&m.length===1){const x=m[0];link=x.id;$('rr').value=x.retRiel||'';$('ru').value=x.retUsd||'';$('rt').value=x.retThb||'';$('rd').value=x.retDate||'';['vil','com','dis','pro'].forEach(k=>{const f={vil:'village',com:'commune',dis:'district',pro:'province'}[k];if(!$(k).value)$(k).value=x[f]||''});$('lhint').hidden=false;$('lhint').textContent='✓ ភ្ជាប់ជាមួយអ្នកដែលយើងធ្លាប់ចងដៃមុន៖ ព័ត៌មាននឹងបញ្ចូលក្នុងជួរដដែល មិនបង្កើតជួរថ្មីទេ'}
- else{if(link){$('rr').value=$('ru').value=$('rt').value=$('rd').value=''}link=null;$('lhint').hidden=true}
- if(on&&L2.length&&!m.length){$('lhint').hidden=false;$('lhint').textContent=`អ្នកដែលគេជំពាក់យើង ${kh(L2.length)} នាក់ អាចជ្រើសពីបញ្ជីឈ្មោះបាន`}}
-let link=null;
+ if(m&&m.length===1){const x=m[0];link=st(x)==='lent'?x.id:null;$('rr').value=x.retRiel||'';$('ru').value=x.retUsd||'';$('rt').value=x.retThb||'';$('rd').value=x.retDate||'';['vil','com','dis','pro'].forEach(k=>{const f={vil:'village',com:'commune',dis:'district',pro:'province'}[k];if(!$(k).value)$(k).value=x[f]||''});$('lhint').hidden=false;$('lhint').textContent=link?'✓ ភ្ជាប់ជាមួយអ្នកដែលយើងធ្លាប់ចងដៃមុន៖ ព័ត៌មាននឹងបញ្ចូលក្នុងជួរដដែល មិនបង្កើតជួរថ្មីទេ':'✓ បានបំពេញប្រាក់ដែលយើងសងគេលើកមុន (ជួរចាស់នៅដដែល ជាប្រវត្តិ)'}
+ else{if(link||filled){$('rr').value=$('ru').value=$('rt').value=$('rd').value=''}link=null;$('lhint').hidden=true}filled=!!(m&&m.length===1);
+ if(on&&L2.length&&!m.length){$('lhint').hidden=false;$('lhint').textContent=`អ្នកដែលយើងធ្លាប់ចងដៃ ${kh(L2.length)} នាក់ អាចជ្រើសពីបញ្ជីឈ្មោះបាន`}}
+let link=null,filled=false;
 $('nm').addEventListener('input',lentPick);
 $('tseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('typ').value=b.dataset.ty==='out'?'out':(document.querySelector('#tsub input:checked')?.value||'new');vis();lentPick()});
 $('tsub').addEventListener('change',e=>{$('typ').value=e.target.value;vis();lentPick()});
