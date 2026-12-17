@@ -200,7 +200,7 @@ dialog::backdrop{background:#0008}
 <div class="seg" id="tseg"><button type="button" data-ty="new">ចងដៃថ្មី</button><button type="button" data-ty="repay">គេសងដៃយើង</button><button type="button" data-ty="out">យើងចងដៃគេមុន</button></div>
 <select id="typ" hidden><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option><option value="out">យើងចងដៃគេមុន</option></select>
 <p class="loc thint" id="thint"></p>
-<label for="nm">ឈ្មោះភ្ញៀវ *</label><input id="nm" required>
+<label for="nm">ឈ្មោះភ្ញៀវ *</label><input id="nm" required><datalist id="dlN"></datalist><p class="loc thint" id="lhint" hidden></p>
 <fieldset class="grp" id="amtb"><legend id="amtl">ប្រាក់គេចងយើង</legend><div class="three">
 <div><label for="riel">រៀល (៛)</label><input id="riel" type="number" inputmode="numeric" min="0" step="100"></div>
 <div><label for="usd">ដុល្លារ ($)</label><input id="usd" type="number" inputmode="decimal" min="0" step="0.01"></div>
@@ -317,7 +317,15 @@ function render(){
 }
 const TH={new:'គេមកចងដៃយើងជាលើកដំបូង (យើងត្រូវសងគេវិញពេលក្រោយ)',repay:'គេមកសងដៃយើងវិញ ព្រោះយើងធ្លាប់ទៅចងគេពីមុន',out:'យើងទៅចងដៃគេមុន (គេជំពាក់យើង)'};
 function vis(){const ty=$('typ').value,rp=ty==='repay',ot=ty==='out';document.querySelectorAll('#tseg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===ty));$('thint').textContent=TH[ty]||'';$('amtb').hidden=ot;$('amtl').textContent=rp?'ប្រាក់គេសងយើង':'ប្រាក់គេចងយើង';$('dtl').textContent=rp?'ថ្ងៃគេសង':'ថ្ងៃគេចង';$('pq').hidden=rp||ot;$('rbox').hidden=!rp&&!ot&&$('paid').value!=='1';$('rbl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (បើចាំ)':'ប្រាក់យើងចងគេ';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ';if(ot&&!$('rd').value)$('rd').value=today()}
-$('tseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('typ').value=b.dataset.ty;vis()});
+function lentPick(){const ty=$('typ').value,on=ty==='repay'&&!edit;const L2=rows.filter(r=>st(r)==='lent');
+ if(on){$('nm').setAttribute('list','dlN');$('dlN').innerHTML=L2.map(r=>`<option value="${esc(r.name)}">${esc([fR(+r.retRiel||0),locStr(r)].filter(Boolean).join(' · '))}</option>`).join('')}else $('nm').removeAttribute('list');
+ const m=on&&L2.filter(r=>r.name.trim()===$('nm').value.trim());
+ if(m&&m.length===1){const x=m[0];link=x.id;$('rr').value=x.retRiel||'';$('ru').value=x.retUsd||'';$('rt').value=x.retThb||'';$('rd').value=x.retDate||'';['vil','com','dis','pro'].forEach(k=>{const f={vil:'village',com:'commune',dis:'district',pro:'province'}[k];if(!$(k).value)$(k).value=x[f]||''});$('lhint').hidden=false;$('lhint').textContent='✓ ភ្ជាប់ជាមួយអ្នកដែលយើងធ្លាប់ចងដៃមុន៖ ព័ត៌មាននឹងបញ្ចូលក្នុងជួរដដែល មិនបង្កើតជួរថ្មីទេ'}
+ else{if(link){$('rr').value=$('ru').value=$('rt').value=$('rd').value=''}link=null;$('lhint').hidden=true}
+ if(on&&L2.length&&!m.length){$('lhint').hidden=false;$('lhint').textContent=`អ្នកដែលគេជំពាក់យើង ${kh(L2.length)} នាក់ អាចជ្រើសពីបញ្ជីឈ្មោះបាន`}}
+let link=null;
+$('nm').addEventListener('input',lentPick);
+$('tseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('typ').value=b.dataset.ty;vis();lentPick()});
 let GZ=null;
 const nz=v=>String(v||'').replace(/\s+/g,'').replace(/ដ/g,'ត');
 const fz=(a,v)=>v&&a?a.find(x=>nz(x[0])===nz(v)):null;
@@ -340,13 +348,14 @@ function upfill(){
 ['pro','dis','com'].forEach(id=>{$(id).addEventListener('input',lists);$(id).addEventListener('change',upfill)});
 fetch('places.json').then(r=>r.json()).then(j=>{GZ=j;lists()}).catch(()=>{});
 const defDate=()=>(prof&&prof.date)||today();
-function clearForm(){$('f').reset();$('dt').value=defDate();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
+function clearForm(){link=null;$('lhint').hidden=true;$('nm').removeAttribute('list');$('f').reset();$('dt').value=defDate();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('st').textContent='មិនអាចរក្សាទុកបានទេ';return}
  const d={name:$('nm').value.trim(),riel:+$('riel').value||0,usd:+$('usd').value||0,thb:+$('thb').value||0,village:$('vil').value.trim(),commune:$('com').value.trim(),district:$('dis').value.trim(),province:$('pro').value.trim(),note:$('note').value.trim(),date:$('dt').value||today(),type:$('typ').value};d.paid=d.type==='new'&&$('paid').value==='1';if(d.type==='out'){d.riel=d.usd=d.thb=0;d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||today();d.date=d.retDate;if(!d.retRiel&&!d.retUsd&&!d.retThb){$('st').textContent='សូមបញ្ចូលចំនួនទឹកប្រាក់ដែលយើងចងគេ';return}}else if(d.paid||d.type==='repay'){d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||(d.paid?today():'')}
  if(!d.name)return;
  if(d.type!=='out'&&!d.riel&&!d.usd&&!d.thb){$('st').textContent='សូមបញ្ចូលចំនួនទឹកប្រាក់';return}
- const id=edit||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ if(!edit&&link&&d.type==='repay'){const x=rows.find(r=>r.id===link);if(x){d.ts=x.ts;if(!d.note)d.note=x.note||''}}
+ const id=edit||(d.type==='repay'&&link)||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
  const old=rows.find(r=>r.id===id);d.ts=old?.ts||Date.now();
  $('save').disabled=true;$('st').textContent='កំពុងរក្សាទុក…';
  try{await db.doc('gifts/'+id).set(d);$('st').textContent='បានរក្សាទុក ✓';
