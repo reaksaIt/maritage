@@ -47,7 +47,7 @@ dialog.pd{max-width:560px;width:calc(100% - 24px)}
 #ubar{position:absolute;top:12px;right:12px;z-index:20}
 #mb{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:#0003;color:#fff;border:1px solid #fff5;backdrop-filter:blur(4px)}
 #menu{position:absolute;right:0;top:52px;min-width:230px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:8px;display:grid;gap:4px}
-#menu[hidden]{display:none}
+#menu[hidden]{display:none!important}
 #menu button{text-align:start;border:0;background:none;min-height:42px;border-radius:8px;padding:6px 10px;color:var(--ink)}#menu button:hover{background:light-dark(#f6ead6,#3a1c24)}
 #menu select{min-height:38px;font-size:14px}.mu{font-size:12px;color:var(--mut);padding:4px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:2px;overflow-wrap:anywhere}
 .member #menu .own{display:none!important}
@@ -84,7 +84,7 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .prov div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .prov i{display:block;height:12px;background:var(--gold);border-radius:6px}
 .msg{padding:10px 12px;border-radius:10px;background:light-dark(#fff3d0,#3a2a10);margin-bottom:12px;font-size:14px}
-.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer;border:0;min-height:30px}.tag.y{background:#1f7a4d;color:#fff}.tag.r{background:light-dark(#e6ecf7,#1d2a44);color:light-dark(#234,#cfe0ff);cursor:default}.tag.n{background:light-dark(#fde2e4,#4a1d25);color:var(--red2)}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer;border:0;min-height:30px}.tag.y{background:#1f7a4d;color:#fff}.tag.r{background:light-dark(#e6ecf7,#1d2a44);color:light-dark(#234,#cfe0ff);cursor:default}.tag.o{background:light-dark(#fdf3e1,#33240f);color:light-dark(#7a4b00,#ffd38a);cursor:default}.tag.n{background:light-dark(#fde2e4,#4a1d25);color:var(--red2)}
  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .gc{border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;padding:14px;background:var(--bg);display:grid;gap:10px}
 .gc.n{border-inline-start-color:var(--red2)}.gc.y{border-inline-start-color:#1f7a4d}.gc.r{border-inline-start-color:#3b6fb6}
@@ -113,9 +113,10 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .nb{all:unset;cursor:pointer;font-weight:700;color:var(--ink)}.nb:hover{color:var(--red2);text-decoration:underline}.nb:focus-visible{outline:2px solid var(--gold)}
 .xl tbody tr.owe td:first-child{box-shadow:inset 4px 0 var(--red2)}
 .xl tbody tr.done td{background:light-dark(#f1efec,#1c1719)!important;color:var(--mut)}.xl tbody tr.done td:first-child{box-shadow:inset 4px 0 #1f7a4d}.xl tbody tr.done .nb{color:var(--mut);font-weight:500}
+.xl tbody tr.lent td{background:light-dark(#fdf3e1,#33240f)!important}.xl tbody tr.lent td:first-child{box-shadow:inset 4px 0 #b7791f}
 .xl tbody tr.repay td{background:light-dark(#eaf1fb,#152035)!important}.xl tbody tr.repay td:first-child{box-shadow:inset 4px 0 #3b6fb6}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:0 0 8px;align-items:center}.lg span:not(.loc){display:inline-flex;align-items:center;gap:6px}.lg span:not(.loc)::before{content:"";width:14px;height:14px;border-radius:3px;border:1px solid var(--line);box-shadow:inset 4px 0 var(--red2);background:var(--card)}
-.lg .done::before{background:light-dark(#f1efec,#1c1719)!important;box-shadow:inset 4px 0 #1f7a4d!important}.lg .repay::before{background:light-dark(#eaf1fb,#152035)!important;box-shadow:inset 4px 0 #3b6fb6!important}
+.lg .done::before{background:light-dark(#f1efec,#1c1719)!important;box-shadow:inset 4px 0 #1f7a4d!important}.lg .lent::before{background:light-dark(#fdf3e1,#33240f)!important;box-shadow:inset 4px 0 #b7791f!important}.lg .repay::before{background:light-dark(#eaf1fb,#152035)!important;box-shadow:inset 4px 0 #3b6fb6!important}
 .dv{display:grid;gap:10px}.dv h3{margin:0;font-size:20px}.dv .ga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.dv .ga>div{border-radius:10px;padding:8px 10px}.dv .in{background:light-dark(#fdf3e1,#33240f)}.dv .out{background:light-dark(#eef4fb,#16233a)}.dv span{display:block;font-size:12px;color:var(--mut)}.dv b{font-size:16px}.dv p{margin:0}
 .xl th{vertical-align:bottom;line-height:1.3}.xl th.gc2{text-align:center}.xl tr.h2 th{top:24px;font-weight:500;font-size:12px}
 .xl .tag{font-size:12px;min-height:24px;padding:1px 8px}
@@ -130,7 +131,7 @@ td.a button{min-height:36px;padding:4px 10px;font-size:14px}
 .xl td{border:0!important;padding:0;background:none!important;white-space:normal}
 .xl td.ix,.xl td.n,.xl td:empty{display:none}
 .xl .nm small{display:block}.xl td.nm{grid-area:nm;font-size:15px;min-width:0;max-width:none;white-space:normal}.xl td.ad{grid-area:ad;min-width:0;max-width:none;white-space:normal}
-.xl tbody tr.owe{border-inline-start:4px solid var(--red2)}.xl tbody tr.done{border-inline-start:4px solid #1f7a4d;background:light-dark(#f1efec,#1c1719)}.xl tbody tr.repay{border-inline-start:4px solid #3b6fb6;background:light-dark(#eaf1fb,#152035)}.xl tbody tr td:first-child{box-shadow:none}.xl td.nm,.xl td.ad{width:auto}
+.xl tbody tr.owe{border-inline-start:4px solid var(--red2)}.xl tbody tr.done{border-inline-start:4px solid #1f7a4d;background:light-dark(#f1efec,#1c1719)}.xl tbody tr.lent{border-inline-start:4px solid #b7791f;background:light-dark(#fdf3e1,#33240f)}.xl tbody tr.repay{border-inline-start:4px solid #3b6fb6;background:light-dark(#eaf1fb,#152035)}.xl tbody tr td:first-child{box-shadow:none}.xl td.nm,.xl td.ad{width:auto}
 .xl td.mb{display:block;border-radius:8px;padding:5px 8px;margin-top:4px}.xl td.m1{grid-area:m1;background:light-dark(#fdf3e1,#33240f)!important}.xl td.m2{grid-area:m2;background:light-dark(#eef4fb,#16233a)!important}
 .xl td.mb span{display:block;font-size:11px;color:var(--mut)}.xl td.mb b{font-size:13px;font-variant-numeric:tabular-nums}
 .xl td.a{grid-area:ac;display:flex;gap:6px;justify-content:flex-end;align-self:start}.xl td.a button{min-height:32px;width:40px}
@@ -144,7 +145,7 @@ dialog::backdrop{background:#0008}
 .rpt{display:grid;gap:12px}.rp1 h3{margin:0 0 6px;font-size:16px}
 .rp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
 .rp3>div{border-radius:10px;padding:10px 12px;border:1px solid var(--line)}.rp3 span{display:block;font-size:12px;color:var(--mut)}.rp3 b{display:block;font-size:20px;line-height:1.3}.rp3 small{display:block;font-size:13px;font-variant-numeric:tabular-nums}
-.rp3 .in{background:light-dark(#fdf3e1,#33240f)}.rp3 .rpy{background:light-dark(#eaf1fb,#152035)}.rp3 .out{background:light-dark(#e8f4ee,#12261c)}
+.rp3 .in{background:light-dark(#fdf3e1,#33240f)}.rp3 .rpy{background:light-dark(#eaf1fb,#152035)}.rp3 .ln{background:light-dark(#f3ecfa,#241a33)}.rp3 .out{background:light-dark(#e8f4ee,#12261c)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}td.a{text-align:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -190,7 +191,7 @@ dialog::backdrop{background:#0008}
 <form id="f" autocomplete="off">
 <h2 id="fh">បញ្ចូលចំណងដៃថ្មី</h2>
 <label for="nm">ឈ្មោះភ្ញៀវ *</label><input id="nm" required>
-<div class="three">
+<div class="three" id="amtb">
 <div><label for="riel">រៀល (៛)</label><input id="riel" type="number" inputmode="numeric" min="0" step="100"></div>
 <div><label for="usd">ដុល្លារ ($)</label><input id="usd" type="number" inputmode="decimal" min="0" step="0.01"></div>
 <div><label for="thb">បាត (฿)</label><input id="thb" type="number" inputmode="decimal" min="0" step="1"></div>
@@ -204,8 +205,8 @@ dialog::backdrop{background:#0008}
 <div><label for="vil">ភូមិ</label><input id="vil" list="dlV"></div>
 </div>
 <div class="two">
-<div><label for="dt">កាលបរិច្ឆេទ</label><input id="dt" type="date"></div>
-<div><label for="typ">ប្រភេទ</label><select id="typ"><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option></select></div>
+<div id="dtb"><label for="dt">កាលបរិច្ឆេទ</label><input id="dt" type="date"></div>
+<div><label for="typ">ប្រភេទ</label><select id="typ"><option value="new">ចងដៃថ្មី</option><option value="repay">គេសងដៃយើង</option><option value="out">យើងចងដៃគេមុន</option></select></div>
 </div>
 <div id="pbox"><div id="pq"><label for="paid">យើងបានទៅសងដៃគេវិញឬនៅ?</label><select id="paid"><option value="0">មិនទាន់សង</option><option value="1">បានសងវិញហើយ</option></select></div>
 <div id="rbox" hidden><div class="two">
@@ -225,9 +226,9 @@ dialog::backdrop{background:#0008}
 <select id="fp"><option value="">គ្រប់ខេត្ត</option></select>
 <select id="fd"><option value="">គ្រប់ស្រុក</option></select>
 <select id="so"><option value="ts">ថ្មីបំផុតមុន</option><option value="date">តាមថ្ងៃ</option><option value="name">តាមឈ្មោះ</option><option value="amt">ទឹកប្រាក់ច្រើនមុន</option></select>
-<select id="fs"><option value="">គ្រប់ប្រភេទ</option><option value="owe">ជំពាក់ (មិនទាន់សងវិញ)</option><option value="done">យើងបានសងវិញហើយ</option><option value="repay">គេសងដៃយើង</option></select>
+<select id="fs"><option value="">គ្រប់ប្រភេទ</option><option value="owe">ជំពាក់ (មិនទាន់សងវិញ)</option><option value="done">យើងបានសងវិញហើយ</option><option value="repay">គេសងដៃយើង</option><option value="lent">យើងចងគេមុន (គេជំពាក់យើង)</option></select>
 </div>
-<div class="lg"><span class="owe">មិនទាន់សង (យើងជំពាក់)</span><span class="done">សងហើយ</span><span class="repay">គេសងដៃយើង</span><span class="loc">ចុចលើឈ្មោះ ដើម្បីមើលលម្អិត</span></div>
+<div class="lg"><span class="owe">មិនទាន់សង (យើងជំពាក់)</span><span class="done">សងហើយ</span><span class="repay">គេសងដៃយើង</span><span class="lent">យើងចងគេមុន (គេជំពាក់យើង)</span><span class="loc">ចុចលើឈ្មោះ ដើម្បីមើលលម្អិត</span></div>
 <div class="xl"><table id="xt"><thead><tr><th rowspan="2">#</th><th rowspan="2">ឈ្មោះ</th><th colspan="3" class="g1 gc2" id="hg1">គេចងយើង</th><th colspan="3" class="g2 gc2" id="hg2">យើងចងគេ</th><th rowspan="2">អាសយដ្ឋាន</th><th rowspan="2"></th></tr><tr class="h2"><th class="g1 a1">រៀល</th><th class="g1 a2">ដុល្លារ</th><th class="g1 b1">បាត</th><th class="g2 a3">រៀល</th><th class="g2 a4">ដុល្លារ</th><th class="g2 b2">បាត</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
 <p id="sub" class="loc"></p>
 <div class="row"><button type="button" id="imp">នាំចូល CSV</button><input type="file" id="impf" accept=".csv,.txt,text/csv" hidden><button type="button" id="csv">ទាញយក CSV (Excel)</button><button type="button" id="cp">ចម្លងជាតារាង</button><button type="button" id="clrn">លុបកំណត់សម្គាល់ទាំងអស់</button><span id="st2" class="loc"></span></div>
@@ -245,7 +246,7 @@ dialog::backdrop{background:#0008}
 <label style="display:flex;gap:8px;align-items:center;color:var(--red2)" id="irpl" hidden><input type="checkbox" id="irpc" style="width:auto;min-height:0"> ខ្ញុំយល់ថា ទិន្នន័យចាស់ <b id="irpn"></b> ជួរ នឹងត្រូវលុបចោល ហើយមិនអាចយកមកវិញបានទេ</label>
 <div class="row"><button class="p" id="igo">នាំចូល</button><button type="button" id="icl">បោះបង់</button><span id="ist" class="loc"></span></div></dialog>
 <dialog id="ndlg"><p id="nq"></p><div class="row"><button class="p" id="ny">លុបកំណត់សម្គាល់</button><button id="nn">បោះបង់</button><span id="nst" class="loc"></span></div></dialog>
-<dialog id="vdlg" class="pd"><div class="dv" id="vbody"></div><div class="row"><button class="p" id="ve">កែ</button><button id="vr" hidden>កត់ត្រាការសងវិញ</button><button id="vd">លុប</button><button id="vc">បិទ</button></div></dialog>
+<dialog id="vdlg" class="pd"><div class="dv" id="vbody"></div><div class="row"><button class="p" id="ve">កែ</button><button id="vr" hidden>កត់ត្រាការសងវិញ</button><button id="vb" hidden>កត់ត្រាថាគេសងវិញ</button><button id="vd">លុប</button><button id="vc">បិទ</button></div></dialog>
 <dialog id="ios" class="pd"><h2>ដំឡើងលើ iPhone / iPad</h2><ol style="padding-inline-start:20px;margin:0 0 8px"><li>បើកគេហទំព័រនេះក្នុង <b>Safari</b></li><li>ចុចប៊ូតុង <b>Share</b> (ប្រអប់មានព្រួញឡើងលើ) នៅខាងក្រោមអេក្រង់</li><li>ជ្រើស <b>Add to Home Screen</b> រួចចុច <b>Add</b></li></ol><div class="row"><button class="p" id="iosx">យល់ហើយ</button></div></dialog>
 <dialog id="mdlg" class="pd"><h2>សមាជិកគ្រួសារ</h2><p class="loc" style="margin:0 0 8px">អ្នកដែលមានអ៊ីមែលខាងក្រោម អាចចូលមើល បញ្ចូល និងកែបញ្ជីនេះបាន (ចូលដោយអ៊ីមែល ឬ Google ជាមួយអ៊ីមែលដដែល)។ មានតែអ្នកទេ ដែលអាចលុបបាន។</p>
 <ul id="mlist" class="mlist"></ul>
@@ -267,8 +268,8 @@ const MON=['មករា','កុម្ភៈ','មីនា','មេសា','�
 const fS=s=>{const[y,m,d]=s.split('-');return kh(d+'/'+m+'/'+y.slice(2))};
 const fD=s=>{const[y,m,d]=s.split('-');return kh(+d)+' '+MON[m-1]+' '+kh(y)};
 const IE='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',ID='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
-const st=r=>r.type==='repay'?'repay':r.paid?'done':'owe';
-const SL={owe:'មិនទាន់សង',done:'សងហើយ',repay:'គេសងដៃ'},SC={owe:'n',done:'y',repay:'r'};
+const st=r=>r.type==='repay'?'repay':r.type==='out'?'lent':r.paid?'done':'owe';
+const SL={owe:'មិនទាន់សង',done:'សងហើយ',repay:'គេសងដៃ',lent:'គេជំពាក់យើង'},SC={owe:'n',done:'y',repay:'r',lent:'o'};
 let db=null,rows=[],edit=null,sortK='ts',sortD=-1,delId=null;
 try{const r=localStorage.getItem('cd_rate');if(r)$('rate').value=r}catch(e){}
 
@@ -284,7 +285,7 @@ function opts(sel,vals,all){const v=sel.value;sel.innerHTML=`<option value="">${
 function uniq(k){return [...new Set(rows.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'km'))}
 function render(){
  const R=rows.reduce((s,r)=>s+(+r.riel||0),0),U=rows.reduce((s,r)=>s+(+r.usd||0),0),rate=+$('rate').value||4000;
- $('tR').textContent=fR(R);{const gr=rows.reduce((s,r)=>s+(+r.retRiel||0),0),gu=rows.reduce((s,r)=>s+(+r.retUsd||0),0);$('tG').textContent=fR(gr);const gb=rows.reduce((s,r)=>s+(+r.retThb||0),0);$('tG2').textContent=fU(gu)+(gb?' · '+fB(gb):'')}$('tU').textContent=fU(U);{const B=rows.reduce((s,r)=>s+(+r.thb||0),0);$('tB').textContent=fB(B);$('tBx').hidden=!B}$('tN').textContent=kh(rows.length)+' នាក់';{const c={owe:0,done:0,repay:0};rows.forEach(r=>c[st(r)]++);$('tP').textContent=`ចងដៃថ្មី ${kh(c.owe+c.done)} · គេសងដៃ ${kh(c.repay)}`;const o=rows.filter(r=>st(r)==='owe');$('tO').textContent=fR(o.reduce((s,r)=>s+(+r.riel||0),0));{const u=o.reduce((s,r)=>s+(+r.usd||0),0),b=o.reduce((s,r)=>s+(+r.thb||0),0);$('tO3').textContent=[u?fU(u):'',b?fB(b):''].filter(Boolean).join(' · ')}$('tO2').textContent=`${kh(c.owe)} មិនទាន់សង · ${kh(c.done)} សងរួច`}$('tAll').textContent=fU(U+R/rate);
+ $('tR').textContent=fR(R);{const gr=rows.reduce((s,r)=>s+(+r.retRiel||0),0),gu=rows.reduce((s,r)=>s+(+r.retUsd||0),0);$('tG').textContent=fR(gr);const gb=rows.reduce((s,r)=>s+(+r.retThb||0),0);$('tG2').textContent=fU(gu)+(gb?' · '+fB(gb):'')}$('tU').textContent=fU(U);{const B=rows.reduce((s,r)=>s+(+r.thb||0),0);$('tB').textContent=fB(B);$('tBx').hidden=!B}$('tN').textContent=kh(rows.length)+' នាក់';{const c={owe:0,done:0,repay:0,lent:0};rows.forEach(r=>c[st(r)]++);$('tP').textContent=`ចងដៃថ្មី ${kh(c.owe+c.done)} · គេសងដៃ ${kh(c.repay)}`+(c.lent?` · គេជំពាក់យើង ${kh(c.lent)}`:'');const o=rows.filter(r=>st(r)==='owe');$('tO').textContent=fR(o.reduce((s,r)=>s+(+r.riel||0),0));{const u=o.reduce((s,r)=>s+(+r.usd||0),0),b=o.reduce((s,r)=>s+(+r.thb||0),0);$('tO3').textContent=[u?fU(u):'',b?fB(b):''].filter(Boolean).join(' · ')}$('tO2').textContent=`${kh(c.owe)} មិនទាន់សង · ${kh(c.done)} សងរួច`}$('tAll').textContent=fU(U+R/rate);
  opts($('fp'),uniq('province'),'គ្រប់ខេត្ត');
  const p=$('fp').value;opts($('fd'),[...new Set(rows.filter(r=>!p||r.province===p).map(r=>r.district).filter(Boolean))].sort(),'គ្រប់ស្រុក');
  lists();
@@ -293,21 +294,21 @@ function render(){
   const g1=on.a1+on.a2+on.b1,g2=on.a3+on.a4+on.b2;$('hg1').colSpan=g1||1;$('hg2').colSpan=g2||1;$('hg1').hidden=!g1;$('hg2').hidden=!g2}
  const mb=(l,R,U,cl,B=0)=>`<td class="mb ${cl}"><span>${l}</span><b>${R||U||B?[R?fR(R):'',U?fU(U):'',B?fB(B):''].filter(Boolean).join(' + '):'—'}</b></td>`;
  const c=(v,f,cl='',l='')=>`<td class="n ${cl}" data-l="${l}">${v?f(v):''}</td>`,T=k=>a.reduce((x,r)=>x+(+r[k]||0),0);
- $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr class="${t}"><td class="ix">${kh(n+1)}</td><td class="nm"><button class="nb" data-v="${esc(r.id)}" title="មើលលម្អិត">${esc(r.name)}</button>${r.note?`<small>${esc(r.note)}</small>`:''}</td>${c(r.riel,fR,'g1 a1','គេចង ៛')}${c(r.usd,fU,'g1 a2','គេចង $')}${c(r.thb,fB,'g1 b1','គេចង ฿')}${c(r.retRiel,fR,'g2 a3','យើងចង ៛')}${c(r.retUsd,fU,'g2 a4','យើងចង $')}${c(r.retThb,fB,'g2 b2','យើងចង ฿')}<td class="ad" title="${esc(locStr(r))}">${esc(locStr(r))}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ" title="កែ">${IE}</button><button data-d="${esc(r.id)}" aria-label="លុប" title="លុប">${ID}</button></td>${mb('គេចងយើង',r.riel,r.usd,'m1',r.thb)}${mb(t==='repay'?'យើងធ្លាប់ចងគេ':'យើងចងគេ',r.retRiel,r.retUsd,'m2',r.retThb)}</tr>`}).join(''):`<tr><td colspan="12" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
+ $('tb').innerHTML=a.length?a.map((r,n)=>{const t=st(r);return `<tr class="${t}"><td class="ix">${kh(n+1)}</td><td class="nm"><button class="nb" data-v="${esc(r.id)}" title="មើលលម្អិត">${esc(r.name)}</button>${r.note?`<small>${esc(r.note)}</small>`:''}</td>${c(r.riel,fR,'g1 a1','គេចង ៛')}${c(r.usd,fU,'g1 a2','គេចង $')}${c(r.thb,fB,'g1 b1','គេចង ฿')}${c(r.retRiel,fR,'g2 a3','យើងចង ៛')}${c(r.retUsd,fU,'g2 a4','យើងចង $')}${c(r.retThb,fB,'g2 b2','យើងចង ฿')}<td class="ad" title="${esc(locStr(r))}">${esc(locStr(r))}</td><td class="a"><button data-e="${esc(r.id)}" aria-label="កែ" title="កែ">${IE}</button><button data-d="${esc(r.id)}" aria-label="លុប" title="លុប">${ID}</button></td>${mb('គេចងយើង',r.riel,r.usd,'m1',r.thb)}${mb(t==='repay'?'យើងធ្លាប់ចងគេ':t==='lent'?'យើងចងគេមុន':'យើងចងគេ',r.retRiel,r.retUsd,'m2',r.retThb)}</tr>`}).join(''):`<tr><td colspan="12" class="empty">${rows.length?'រកមិនឃើញ':'មិនទាន់មានទិន្នន័យ។ សូមបញ្ចូលភ្ញៀវដំបូងក្នុងទម្រង់។'}</td></tr>`;
  $('tf').innerHTML=a.length?`<tr><td></td><td class="nm">សរុប (${kh(a.length)})</td>${c(T('riel'),fR,'g1 a1','គេចង ៛')}${c(T('usd'),fU,'g1 a2','គេចង $')}${c(T('thb'),fB,'g1 b1','គេចង ฿')}${c(T('retRiel'),fR,'g2 a3','យើងចង ៛')}${c(T('retUsd'),fU,'g2 a4','យើងចង $')}${c(T('retThb'),fB,'g2 b2','យើងចង ฿')}<td colspan="2"></td>${mb('គេចងយើង',T('riel'),T('usd'),'m1',T('thb'))}${mb('យើងចងគេ',T('retRiel'),T('retUsd'),'m2',T('retThb'))}</tr>`:'';
  const fr=a.reduce((s,r)=>s+(+r.riel||0),0),fu=a.reduce((s,r)=>s+(+r.usd||0),0);
  $('sub').textContent=a.length!==rows.length?`បង្ហាញ ${kh(a.length)} នាក់ · ${fR(fr)} · ${fU(fu)}`:'';
- {const yr=$('rp').value==='y',G={},pk=d=>yr?d.slice(0,4):d.slice(0,7),gp=k=>G[k]=G[k]||{nw:{n:0,r:0,u:0,b:0},rp:{n:0,r:0,u:0,b:0},out:{n:0,r:0,u:0,b:0}},add=(o,R,U,B)=>{o.n++;o.r+=+R||0;o.u+=+U||0;o.b+=+B||0};
- rows.forEach(r=>{const t=st(r);add(gp(pk(dOf(r)))[t==='repay'?'rp':'nw'],r.riel,r.usd,r.thb);if(t==='done')add(gp(pk(r.retDate||dOf(r))).out,r.retRiel,r.retUsd,r.retThb)});
+ {const yr=$('rp').value==='y',G={},pk=d=>yr?d.slice(0,4):d.slice(0,7),gp=k=>G[k]=G[k]||{nw:{n:0,r:0,u:0,b:0},rp:{n:0,r:0,u:0,b:0},out:{n:0,r:0,u:0,b:0},ln:{n:0,r:0,u:0,b:0}},add=(o,R,U,B)=>{o.n++;o.r+=+R||0;o.u+=+U||0;o.b+=+B||0};
+ rows.forEach(r=>{const t=st(r);if(t==='lent'){add(gp(pk(r.retDate||dOf(r))).ln,r.retRiel,r.retUsd,r.retThb);return}add(gp(pk(dOf(r)))[t==='repay'?'rp':'nw'],r.riel,r.usd,r.thb);if(t==='done')add(gp(pk(r.retDate||dOf(r))).out,r.retRiel,r.retUsd,r.retThb)});
  const am=o=>[fR(o.r),o.u?fU(o.u):'',o.b?fB(o.b):''].filter(Boolean).join(' · ');
  const box=(cl,l,o)=>`<div class="${cl}"><span>${l}</span><b>${o.n} នាក់</b><small>${o.n?am(o):'—'}</small></div>`;
- $('rb').innerHTML=Object.keys(G).sort().reverse().map(k=>{const o=G[k],[y,m]=k.split('-');return `<div class="rp1"><h3>${yr?'ឆ្នាំ '+y:MON[m-1]+' '+y}</h3><div class="rp3">${box('in','គេចងដៃថ្មី',o.nw)}${box('rpy','គេសងដៃយើង',o.rp)}${box('out','យើងទៅសងគេ',o.out)}</div></div>`}).join('')||'<p class="empty">មិនទាន់មានទិន្នន័យ</p>';}
+ $('rb').innerHTML=Object.keys(G).sort().reverse().map(k=>{const o=G[k],[y,m]=k.split('-');return `<div class="rp1"><h3>${yr?'ឆ្នាំ '+y:MON[m-1]+' '+y}</h3><div class="rp3">${box('in','គេចងដៃថ្មី',o.nw)}${box('rpy','គេសងដៃយើង',o.rp)}${box('out','យើងទៅសងគេ',o.out)}${o.ln.n?box('ln','យើងចងដៃគេមុន',o.ln):''}</div></div>`}).join('')||'<p class="empty">មិនទាន់មានទិន្នន័យ</p>';}
 
  const g={};rows.forEach(r=>{const k=r.province||'មិនបានបញ្ជាក់';g[k]=g[k]||{n:0,v:0,r:0,u:0,b:0};g[k].n++;g[k].b+=+r.thb||0;g[k].r+=+r.riel||0;g[k].u+=+r.usd||0;g[k].v+=(+r.usd||0)+(+r.riel||0)/rate});
  const gs=Object.entries(g).sort((a,b)=>b[1].v-a[1].v),mx=gs[0]?.[1].v||1;
  $('pv').innerHTML=gs.length?gs.map(([k,o])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,o.v/mx*100)}%"></i><span class="loc">${kh(o.n)} នាក់ · ${fR(o.r)} · ${fU(o.u)}${o.b?' · '+fB(o.b):''}</span></div>`).join(''):'<p class="loc">មិនទាន់មានទិន្នន័យ</p>';
 }
-function vis(){const rp=$('typ').value==='repay';$('pq').hidden=rp;$('rbox').hidden=!rp&&$('paid').value!=='1';$('rrl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (៛)':'ប្រាក់យើងចងគេ (៛)';$('rul').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន ($)':'ប្រាក់យើងចងគេ ($)';$('rtl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (฿)':'ប្រាក់យើងចងគេ (฿)';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ'}
+function vis(){const ty=$('typ').value,rp=ty==='repay',ot=ty==='out';$('amtb').hidden=ot;$('dtb').hidden=ot;$('pq').hidden=rp||ot;$('rbox').hidden=!rp&&!ot&&$('paid').value!=='1';$('rrl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (៛)':'ប្រាក់យើងចងគេ (៛)';$('rul').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន ($)':'ប្រាក់យើងចងគេ ($)';$('rtl').textContent=rp?'ប្រាក់យើងធ្លាប់ចងគេពីមុន (฿)':'ប្រាក់យើងចងគេ (฿)';$('rdl').textContent=rp?'ថ្ងៃយើងធ្លាប់ចងគេ (បើចាំ)':'ថ្ងៃយើងទៅចងគេ';if(ot&&!$('rd').value)$('rd').value=today()}
 let GZ=null;
 const nz=v=>String(v||'').replace(/\s+/g,'').replace(/ដ/g,'ត');
 const fz=(a,v)=>v&&a?a.find(x=>nz(x[0])===nz(v)):null;
@@ -333,9 +334,9 @@ const defDate=()=>(prof&&prof.date)||today();
 function clearForm(){$('f').reset();$('dt').value=defDate();vis();edit=null;$('fh').textContent='បញ្ចូលចំណងដៃថ្មី';$('save').textContent='រក្សាទុក';$('cancel').hidden=true}
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('st').textContent='មិនអាចរក្សាទុកបានទេ';return}
- const d={name:$('nm').value.trim(),riel:+$('riel').value||0,usd:+$('usd').value||0,thb:+$('thb').value||0,village:$('vil').value.trim(),commune:$('com').value.trim(),district:$('dis').value.trim(),province:$('pro').value.trim(),note:$('note').value.trim(),date:$('dt').value||today(),type:$('typ').value};d.paid=d.type==='new'&&$('paid').value==='1';if(d.paid||d.type==='repay'){d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||(d.paid?today():'')}
+ const d={name:$('nm').value.trim(),riel:+$('riel').value||0,usd:+$('usd').value||0,thb:+$('thb').value||0,village:$('vil').value.trim(),commune:$('com').value.trim(),district:$('dis').value.trim(),province:$('pro').value.trim(),note:$('note').value.trim(),date:$('dt').value||today(),type:$('typ').value};d.paid=d.type==='new'&&$('paid').value==='1';if(d.type==='out'){d.riel=d.usd=d.thb=0;d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||today();d.date=d.retDate;if(!d.retRiel&&!d.retUsd&&!d.retThb){$('st').textContent='សូមបញ្ចូលចំនួនទឹកប្រាក់ដែលយើងចងគេ';return}}else if(d.paid||d.type==='repay'){d.retRiel=+$('rr').value||0;d.retUsd=+$('ru').value||0;d.retThb=+$('rt').value||0;d.retDate=$('rd').value||(d.paid?today():'')}
  if(!d.name)return;
- if(!d.riel&&!d.usd&&!d.thb){$('st').textContent='សូមបញ្ចូលចំនួនទឹកប្រាក់';return}
+ if(d.type!=='out'&&!d.riel&&!d.usd&&!d.thb){$('st').textContent='សូមបញ្ចូលចំនួនទឹកប្រាក់';return}
  const id=edit||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
  const old=rows.find(r=>r.id===id);d.ts=old?.ts||Date.now();
  $('save').disabled=true;$('st').textContent='កំពុងរក្សាទុក…';
@@ -361,13 +362,14 @@ let vid=null;
 function openView(r){vid=r.id;const t=st(r),amt=(R,U,B)=>[R?fR(R):'',U?fU(U):'',B?fB(B):''].filter(Boolean).join(' + ')||'—';
  $('vbody').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h3>${esc(r.name)}</h3><span class="tag ${SC[t]}">${SL[t]}</span></div>
  <p class="loc">${esc(locStr(r))||'គ្មានអាសយដ្ឋាន'}</p>
- <div class="ga"><div class="in"><span>គេចងយើង</span><b>${amt(r.riel,r.usd,r.thb)}</b><span>ថ្ងៃ៖ ${fD(dOf(r))}</span></div>
- <div class="out"><span>${t==='repay'?'យើងធ្លាប់ចងគេ':'យើងចងគេវិញ'}</span><b>${t==='owe'?'មិនទាន់សង':amt(r.retRiel,r.retUsd,r.retThb)}</b><span>ថ្ងៃ៖ ${r.retDate?fD(r.retDate):'—'}</span></div></div>
+ <div class="ga"><div class="in"><span>${t==='lent'?'គេសងយើងវិញ':'គេចងយើង'}</span><b>${t==='lent'?'មិនទាន់សង':amt(r.riel,r.usd,r.thb)}</b><span>ថ្ងៃ៖ ${t==='lent'?'—':fD(dOf(r))}</span></div>
+ <div class="out"><span>${t==='repay'?'យើងធ្លាប់ចងគេ':t==='lent'?'យើងចងគេមុន':'យើងចងគេវិញ'}</span><b>${t==='owe'?'មិនទាន់សង':amt(r.retRiel,r.retUsd,r.retThb)}</b><span>ថ្ងៃ៖ ${r.retDate?fD(r.retDate):'—'}</span></div></div>
  ${r.note?`<p><span>កំណត់សម្គាល់</span>${esc(r.note)}</p>`:''}`;
- $('vr').hidden=t!=='owe';$('vdlg').showModal()}
+ $('vr').hidden=t!=='owe';$('vb').hidden=t!=='lent';$('vdlg').showModal()}
 $('vc').onclick=()=>$('vdlg').close();
 $('ve').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(r)openEdit(r)};
 $('vr').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;openEdit(r);$('paid').value='1';$('rr').value=r.riel||'';$('ru').value=r.usd||'';$('rt').value=r.thb||'';$('rd').value=today();vis();$('fh').textContent='កត់ត្រាការសងដៃ៖ '+r.name;$('rr').focus()};
+$('vb').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;openEdit(r);$('typ').value='repay';$('dt').value=today();vis();$('fh').textContent='កត់ត្រាថាគេសងវិញ៖ '+r.name;$('riel').focus()};
 $('vd').onclick=()=>{const r=rows.find(x=>x.id===vid);$('vdlg').close();if(!r)return;delId=r.id;$('dq').textContent='លុប “'+r.name+'” ចេញពីបញ្ជី?';$('dlg').showModal()};
 document.querySelectorAll('dialog').forEach(dg=>{let down=false;dg.addEventListener('mousedown',e=>{down=e.target===dg});dg.addEventListener('click',e=>{if(e.target!==dg||!down)return;const b=dg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dg.close()})});
 {let dp=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
